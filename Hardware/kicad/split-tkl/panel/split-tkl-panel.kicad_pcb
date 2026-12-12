@@ -887,7 +887,7 @@
 			(uuid "48b4b4fe-7e90-4129-b674-c033811220d4")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -1031,7 +1031,7 @@
 			(uuid "c3e49557-9866-45e7-aff0-32fd8d5cdca0")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -1529,7 +1529,7 @@
 			(uuid "6183bc00-341b-4202-a0b7-ff909707441d")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -1673,7 +1673,7 @@
 			(uuid "b597a81f-5dc7-4ad4-bbe9-28214c3a7b8e")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -1817,7 +1817,7 @@
 			(uuid "0b78ab0c-2f2c-4166-98af-d449a019bb81")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -1961,7 +1961,7 @@
 			(uuid "a9fc851e-6630-49f3-a523-b54f52b20cdc")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -2341,7 +2341,7 @@
 			(uuid "fd2dedfe-a8d3-44a2-ba88-d91a5628ff2f")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -2544,7 +2544,7 @@
 			(uuid "14c1f819-2132-44ce-804f-de124f990275")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -2747,7 +2747,7 @@
 			(uuid "5a18b2dd-0067-4e79-b93a-2dae99ac4ded")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -3009,7 +3009,7 @@
 			(uuid "1316fc78-1760-48e7-9696-98820bafe9df")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -3212,7 +3212,7 @@
 			(uuid "6b677a5d-9121-496c-ba0f-96dc17dd2b2b")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -3415,7 +3415,7 @@
 			(uuid "45e425d9-fc0e-4e92-86e6-0928f38066cf")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -3559,7 +3559,7 @@
 			(uuid "83229fee-9d9e-4b28-9e27-6de94e880ab7")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -3762,7 +3762,7 @@
 			(uuid "db5260d9-b842-48cf-b60c-f2d8bafd1cda")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -3906,7 +3906,7 @@
 			(uuid "26ffb280-f044-456f-9c8a-0c40f1a9e7bc")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -4168,7 +4168,7 @@
 			(uuid "32ebbe9c-1c43-49b6-bdc6-62faafe8a262")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -4312,7 +4312,7 @@
 			(uuid "150ce2d3-bc38-4efa-9aa6-f8c09a6855eb")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -4515,7 +4515,7 @@
 			(uuid "b0480cff-7600-4f6d-9aa6-3544e1378f89")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -4777,7 +4777,7 @@
 			(uuid "2bde41e4-1d17-4548-be3e-039e8fff5bbe")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -4980,7 +4980,7 @@
 			(uuid "15bc62c2-bcad-4e41-a572-a20d92495334")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -5242,7 +5242,7 @@
 			(uuid "671ebb44-9422-45fc-bcc1-8cf67e6e225f")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -6094,7 +6094,7 @@
 			(uuid "7a7852dc-d0f8-4318-9f6d-24c10ef49749")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -6356,7 +6356,7 @@
 			(uuid "499d4f4e-f5a4-4035-b198-593801fd3f22")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -6500,7 +6500,7 @@
 			(uuid "a9b9417b-5645-4724-92ba-e9cf2f62523d")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -6998,7 +6998,7 @@
 			(uuid "655badd1-323e-4e77-9edf-2fa50a243e41")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -7260,7 +7260,7 @@
 			(uuid "09ace5e3-9cf8-4c34-9c68-484709464ee1")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -7522,7 +7522,7 @@
 			(uuid "f6998985-d45a-4aa0-8d5d-dbece01b181d")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -7666,7 +7666,7 @@
 			(uuid "2da3a646-a065-4de0-9703-0e2cfa46e668")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -7869,7 +7869,7 @@
 			(uuid "24751956-25e0-4bf6-a5c2-424010f2d150")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -8072,7 +8072,7 @@
 			(uuid "c8216bf5-9bde-43ca-897d-535dd25de877")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -8275,7 +8275,7 @@
 			(uuid "7e62021a-5020-4481-847f-8f7af8b36557")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -8419,7 +8419,7 @@
 			(uuid "504a4f65-2273-4e96-bbba-839526a56ff6")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -8740,7 +8740,7 @@
 			(uuid "a43f1e3b-f35b-4afc-91c4-1d166f7b14a8")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -8884,7 +8884,7 @@
 			(uuid "c2e515c3-5e14-4f92-b936-6f74908db51f")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -9519,7 +9519,7 @@
 			(uuid "43381dae-afc8-49ca-b1b8-bce908f06e79")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -9663,7 +9663,7 @@
 			(uuid "307223f9-bfcd-4803-b8e5-940951c3a6ee")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -10574,7 +10574,7 @@
 			(uuid "62b0d4d3-d9fe-4566-a0dd-cd99d3ff0fc2")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -11327,7 +11327,7 @@
 			(uuid "4eb4cb97-ffa0-428c-9c65-4fee62fb9199")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -12522,7 +12522,7 @@
 			(uuid "7b0f543a-2603-4a2a-b6a0-6d23aaa52675")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -13543,7 +13543,7 @@
 			(uuid "752adefa-1fc4-4b30-9f3b-58bd8d65f9c7")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -13746,7 +13746,7 @@
 			(uuid "e70dd291-18cf-4dff-a5c4-0fb1fb8fb4a2")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -13949,7 +13949,7 @@
 			(uuid "39c4866a-31f0-4f7d-9337-6559221d5a99")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -14211,7 +14211,7 @@
 			(uuid "54fc294a-a2bd-4460-8ea1-230243a99765")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -14355,7 +14355,7 @@
 			(uuid "d100a626-67e2-424f-bacc-2922bcffcd4b")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -14499,7 +14499,7 @@
 			(uuid "aef617fd-8771-4310-b1e6-8758d4fb02c9")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -14643,7 +14643,7 @@
 			(uuid "b051c8fb-ba31-4519-88b1-d4b0895c57ca")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -14787,7 +14787,7 @@
 			(uuid "abd38c96-6ef8-46ed-8a87-a8e8fc089f82")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -14931,7 +14931,7 @@
 			(uuid "4f06e127-1b0e-412b-aa24-114a0163c210")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -15134,7 +15134,7 @@
 			(uuid "7d68c4f1-2df1-4c5e-9eee-37825c318440")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -15514,7 +15514,7 @@
 			(uuid "2dec81b4-19e4-4b12-bd30-62cd7eabd7a0")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -15658,7 +15658,7 @@
 			(uuid "5887d080-6cb6-44dc-a8f8-4b55b4ee1f0f")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -16244,7 +16244,7 @@
 			(uuid "355e557a-4e49-419b-8478-df3f0291d1bb")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -16388,7 +16388,7 @@
 			(uuid "8ea8f303-695d-4934-82e7-797e77cfddbd")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -16532,7 +16532,7 @@
 			(uuid "a00b2d9f-e039-48f1-9d07-3bce3a57c57a")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -16853,7 +16853,7 @@
 			(uuid "a7d92c97-e60b-453b-bc41-e3640cc5793a")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -16997,7 +16997,7 @@
 			(uuid "dcaf2f95-69b0-4c3e-9c44-60b5ad88ec11")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -17141,7 +17141,7 @@
 			(uuid "106523ec-f1a8-4724-bf6a-7619e3637ada")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -17285,7 +17285,7 @@
 			(uuid "64f8f5cf-2e26-4d19-b79e-ea07be1d8de9")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -17429,7 +17429,7 @@
 			(uuid "43feddeb-ec6a-4be2-b419-78c2992b02f7")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -18661,7 +18661,7 @@
 			(uuid "419f09e1-7342-4922-ad51-26d7dc566f85")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -19454,7 +19454,7 @@
 			(uuid "faaf7872-e840-483f-9056-566f67772356")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -19598,7 +19598,7 @@
 			(uuid "dd3a6363-f114-47b6-a9c7-f4aa437c5705")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -19742,7 +19742,7 @@
 			(uuid "0a4382b2-094c-460e-bbbc-4dac80058dfb")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -19945,7 +19945,7 @@
 			(uuid "397fad11-00a6-4309-8fc8-69dce7b06fe7")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -20148,7 +20148,7 @@
 			(uuid "38d2097b-c5e4-4e4c-847a-282e81dc8138")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -20351,7 +20351,7 @@
 			(uuid "7866778a-def5-4e9d-be55-fc50eb003a39")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -20554,7 +20554,7 @@
 			(uuid "2241da7a-e413-4aa8-9fdb-be6da4f91d09")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -20757,7 +20757,7 @@
 			(uuid "46dbf2f3-6f69-48a8-b1ff-c86da919f6d1")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -21026,7 +21026,7 @@
 			(uuid "a4d9b7a9-343c-4882-a572-d61c69728ece")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -21347,7 +21347,7 @@
 			(uuid "085ba5c5-2baf-4d04-9716-58c6c0e5630a")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -21727,7 +21727,7 @@
 			(uuid "e244c2dd-3aee-4215-967c-3d521b85ad99")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -22225,7 +22225,7 @@
 			(uuid "5f8720e0-fa0e-48cb-b622-1a181eabf8b0")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -22369,7 +22369,7 @@
 			(uuid "b59a5b79-fe9b-44fe-ba0e-3fff1d7f2b6d")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -22513,7 +22513,7 @@
 			(uuid "2529b0d1-a5f5-4374-9d0e-943b39dd13eb")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -22657,7 +22657,7 @@
 			(uuid "cfbf81c2-18d9-43cc-bfbe-4049e5ade58e")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -22801,7 +22801,7 @@
 			(uuid "ba02e43b-9d1c-4bb9-a4b4-7fbb800d81c3")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -22945,7 +22945,7 @@
 			(uuid "d21fd9cb-6862-4192-82d4-32eb293f5d3c")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -24147,7 +24147,7 @@
 			(uuid "dff67066-98aa-42f5-97cf-a42a1c155d5f")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -24291,7 +24291,7 @@
 			(uuid "1ce9a30a-50fa-4a8e-9945-6163fe1b715b")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -24435,7 +24435,7 @@
 			(uuid "4bfe7747-6893-44c2-9fc5-dd436b6a5608")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -24579,7 +24579,7 @@
 			(uuid "e2a73df7-b19c-4e5e-b460-f7df19b074d6")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -24723,7 +24723,7 @@
 			(uuid "fb657a9e-2607-429e-be24-3c4d299638d5")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -24926,7 +24926,7 @@
 			(uuid "d36dfce9-d469-400e-bfb9-b2269a33e7a2")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -25188,7 +25188,7 @@
 			(uuid "978589b8-b5c3-4526-9f7f-e7c4c8ecac42")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -25332,7 +25332,7 @@
 			(uuid "48479652-031e-4ff8-8183-8088777f4173")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -25535,7 +25535,7 @@
 			(uuid "e9b78192-5f13-44e1-9323-548aa707b803")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -25819,7 +25819,7 @@
 			(uuid "3d332063-c475-410f-ba21-08f8afa47c5a")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -26081,7 +26081,7 @@
 			(uuid "6bbb082d-3a48-4eb0-b1cb-c7b27a8ec18c")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -26579,7 +26579,7 @@
 			(uuid "dc0cc206-dc70-45e3-9887-aed130f0f635")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -26723,7 +26723,7 @@
 			(uuid "a3dbe865-43a8-4b5f-9f31-4073282d2286")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V1.stp"
+		(model "${KIPRJMOD}/../lib/3d/SW_Kailh_Choc_V2.step"
 			(offset
 				(xyz 0 0 0)
 			)
