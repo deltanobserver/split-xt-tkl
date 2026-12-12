@@ -1,6 +1,7 @@
 # Case and full assembly (split-xt-tkl)
 
-**The case is printed:** two parts per half, 7.4 mm overall, the PCB recessed inside the top part's skirt, five M2.5
+**The case is printed:** two parts per half, 7.4 mm overall, the PCB recessed inside the top part's skirt, the top
+part's outer wall running the full height with the bottom part set inside it ("waterfall", 13 Dec 2026), five M2.5
 screws per half into hex nuts. Review 23 reworked the PCB for it: the board's edge sits 1.0 mm inside the case's faces
 (0.7 mm along the USB-C ports), the USB-C receptacles' faces are flush with the outer face, and the battery pocket's
 outer wall is 2.0 mm.
@@ -60,16 +61,18 @@ ordered or printed: print the test pieces first (below).
 
 | Part | Z (mm) | What |
 |---|---|---|
-| Top part | 0 .. 2.2 | top plate 1.2 (Choc's plate thickness) on the upper spacer 1.0; the switch hooks sit in the spacer's reliefs and don't latch |
+| Top part | −5.2 .. 2.2 | top plate 1.2 (Choc's plate thickness) on the upper spacer 1.0; the switch hooks sit in the spacer's reliefs and don't latch; the skirt round the PCB (−1.6 .. 0) and the outer wall below it to −5.2: **7.4 mm overall** |
 | PCB | −1.6 .. 0 | |
-| Bottom part | −5.2 .. −1.6 | floor and walls in one piece: **7.4 mm overall** |
+| Bottom part | −5.0 .. −1.6 | floor and ribs in one piece, inside the top part's wall, its face 0.2 mm up |
 
 - **No supports inside:** each part prints visible face down, a plate with its spacer standing on it. The generator
   checks every downward face of the meshes. The only overhangs are the five nut-recess ceilings per half (5 mm
   bridges, which print without supports), the ceilings of the debossed port labels (~0.4 mm bridges on the top part's
-  bed face) and the switch cap's fork slot (the magnet slots open upwards since 13 Dec 2026: no roofs).
-- **Depths:** printing sets each pocket's depth freely. The radio module has a **full-depth pocket with a 0.4 mm floor** (review 26: the ESP32-S3-MINI-1 is 2.4 ± 0.15 mm; the E73's 3.0 ± 0.1 mm needed a 292 mm² window in the floor, rev10-1). Worst case, a 2.55 mm module on a 0.1 mm joint under a 1.76 mm board (JLC's +10 %) reaches 4.41 mm below the PCB's top face, 0.39 mm above the floor's top at 4.8 mm; nominal 0.7 mm (`print_parts.py` asserts ≥ 0.3 mm, `print.json` `module_clearance_*`). So the case closes over it at 7.4 mm without thickening. The battery's lead channel and J103's window are full depth (a 0.4 mm floor). The battery has its own **1.0 mm floor** (rev10-12; the 0.4 mm floor was all that stood between the pouch cell and the desk, brittle in resin): 5.2 mm over it for a 4.0 mm cell; a 0.5–1 mm foam pad on the floor stops it rattling and leaves 0.2–0.7 mm, which the soft pad also gives up to a swelling cell. Everywhere else the
-  floor is 1.2 mm with 2.4 mm over it. The tallest other parts are the centre posts (1.7 mm), the SOT-23 parts (≤ 1.45 mm; the 1.57 mm 5050 LED is gone
+  bed face) and the switch cap's fork slot (the magnet slots open upwards since 13 Dec 2026: no roofs). The top part
+  prints face down with its outer wall standing 7.4 mm up round the edge; the stabiliser wire covers are its first
+  layer.
+- **Depths:** printing sets each pocket's depth freely. The radio module has a **full-depth pocket with a 0.4 mm floor** (review 26: the ESP32-S3-MINI-1 is 2.4 ± 0.15 mm; the E73's 3.0 ± 0.1 mm needed a 292 mm² window in the floor, rev10-1). Since the waterfall (13 Dec 2026) the bottom part hangs from the PCB's underside, so the board's thickness no longer counts: a 2.55 mm module on a 0.1 mm joint leaves **0.35 mm** to the floor (3.0 mm under the PCB), nominal 0.5 mm (`print_parts.py` asserts ≥ 0.3 mm, `print.json` `module_clearance_*`; it was 0.39 worst / 0.7 nominal with the floor at the wall's edge). So the case closes over it at 7.4 mm without thickening. The battery's lead channel and J103's window are full depth (a 0.4 mm floor). The battery has its own **0.8 mm floor** (rev10-12, 1.0 until the waterfall raised the bottom part's face 0.2 mm; the 0.4 mm floor was all that stood between the pouch cell and the desk, brittle in resin): 5.2 mm over it for a 4.0 mm cell; a 0.5–1 mm foam pad on the floor stops it rattling and leaves 0.2–0.7 mm, which the soft pad also gives up to a swelling cell. Everywhere else the
+  floor is 1.0 mm (1.2 before the waterfall) with 2.4 mm over it. The tallest other parts are the centre posts (1.7 mm), the SOT-23 parts (≤ 1.45 mm; the 1.57 mm 5050 LED is gone
   since review 23) and the power switch (1.42 mm); the reset and boot buttons are 0.65 mm (until review 23 the docs and the 3D model had a 2.0 mm TS-1088, not the BOM's TS2306A).
   The module's pocket keeps 1.0 mm round its body (`plates.py` `MODULE_M`; 0.3 until 13 Dec 2026).
 - **Grid under the PCB (13 Dec 2026, your request):** the bottom part is a floor with a grid of 1.0 mm ribs, not a
@@ -79,12 +82,14 @@ ordered or printed: print the test pieces first (below).
   staggered, so the cells are offset row to row like brickwork. A rib keeps **0.5 mm from every part body** (courtyard,
   pad hull or body outline; a switch's pins, pegs and post with their joints; the stabiliser housings: `plates.py`
   `keep_body`, `print_parts.py` `RIB_CLR`) and is cut where it can't; about 80 % of the grid stays (`print.json`
-  `grid`). Ribs pass under bare pads (the switch footprint's spare pads, fiducials), which stand less than `Z_RELIEF`
-  proud. The outer wall, the screw bosses and the magnet blocks complete it. The bottom parts are 34 / 37 cm³ (were
-  57 / 63).
+  `grid`). **The ribs, rim and bosses stand up to the PCB's underside** (waterfall, 13 Dec 2026: before, they stopped
+  0.2 mm short), so they carry the board under typing; where a rib passes under a pad or joint (the switches' spare
+  pads; `keep_parts` + 0.2) it stops 0.2 mm short (`print.json` `pcb_support_mm2`: ~2450 / 2590 mm² touch the board).
+  A rim round the bottom part's edge backs the top part's wall, and the screw bosses and the magnet blocks complete
+  it. The bottom parts are 28 / 31 cm³ (were 57 / 63 with pockets).
 - **Battery pocket:** stops 2.0 mm short of the outer face in both parts, and **the case alone holds the cell**: in
-  front of it a 2.0 mm printed wall runs the full height (the bottom part's wall, the top part's skirt through the PCB's
-  layer, the upper spacer, the top plate). Review 25 (your request): the PCB's pocket is a notch open to its top edge
+  front of it a 2.0 mm printed wall runs the full height (the bottom part's rim and the top part's wall below the PCB,
+  the top part's skirt through the PCB's layer, the upper spacer, the top plate). Review 25 (your request): the PCB's pocket is a notch open to its top edge
   again, so there is no thin PCB strip in front of the cell to rout or crack (review 23 had left a 1.0 mm one). That leaves 20.8 mm across for the 20 mm 402080 cell: **20.5 mm is a hard maximum** for the
   cell (0.15 mm a side; FDM pockets print undersize and pouch cells swell, so measure the cell and the pocket). A deeper
   pocket needs the COL1 / COL2 / COL4 runs just below it re-routed (design review 2).
@@ -96,18 +101,26 @@ ordered or printed: print the test pieces first (below).
   (0.25 mm along the ports since rev10-1, was 0.15; 0.2 / 0.1 until design review 2: JLC's outline is ±0.2 mm and the
   print's scale adds ~0.4 mm over a half), at least 0.55 mm wide (0.45 mm along the ports). No PCB edge shows, and the skirt locates the
   board.
-- **Lap: the outer wall aligns the parts (13 Dec 2026, your request; the locating pin is gone):** along 94 % of the
-  outline the skirt carries on 1.0 mm below the PCB's underside (to z −2.6) over a rebate in the bottom part's outer
-  wall, whose inner part (under the PCB's edge) stands 0.8 mm up inside it, **0.15 mm clear** (`LAP_H`, `LAP_CLR`). Not
-  at the USB-C ports (the cradles), the power switch's window (the cap's knob) or over the magnet slots. The seam is at
-  z −2.6 there, −1.6 at those gaps.
-- **One datum (design review 2):** the skirt closes on the bottom part's shoulder (z −2.6; z −1.6 where there is no
-  lap); the walls, bosses and USB cradles under the board stop 0.2 mm below the PCB (0.15 until rev10-1), so a board up
-  to 1.8 mm thick (JLC ±10 %: 1.76) can't hold the seam open. The switches hang the PCB from the top plate; the screws clamp the two parts through the skirt and its shoulder.
+- **Waterfall wall (13 Dec 2026, your design; replaces the lap and the locating pin):** along 94 % of the outline the
+  skirt carries on down to the bottom face (z −5.2) as the case's outer wall, and the bottom part sits inside it,
+  **0.15 mm clear** (`FIT_CLR`), its face 0.2 mm up (`BOT_RECESS`): from above and from the sides only the top part
+  shows, and the seam is underneath. The wall is the skirt's width, **0.55–0.7 mm** (`print.json` `wall`): it can't
+  reach inside the PCB's edge, because the PCB goes into the top part from below; the bottom part's rim stands right
+  behind it. The wall makes the top part a deep tray: much stiffer on its own than the 2.2 mm plate it was.
+- **Open zones: the bottom part's risers.** At the USB-C ports (with their PCB lobes) and the power switch's window
+  there is no wall: the receptacles' shells and the switch cap come in from below. There the bottom part reaches the
+  outer face as before, and its rim and cradles rise to 0.2 mm under the skirt (`TONGUE_GAP`), closing the face round
+  each shell and either side of the cap's window; the wall's ends fit round them 0.15 mm clear. The seam shows on the
+  front face there, 0.2 mm wide, at z −1.8 .. −1.6.
+- **One datum: the PCB's underside (13 Dec 2026).** The screws clamp the PCB between the upper spacer and the bottom
+  part's ribs, rim and bosses. The board's thickness (JLC ±10 %: 1.44–1.76) moves the bottom part 0.16 mm up or down
+  inside the wall, which the 0.2 mm recess and the 0.2 mm tongue gap take up (checked: no overlap either way). Nothing
+  to regenerate for the measured thickness any more (`Z_RELIEF` is gone).
 - **USB-C opening (review 23):** the shell's stadium (8.94 × 3.16 mm, r 1.58) + 0.2 mm at the sides and 0.35 mm above
   and below (rev10-1: the shell hangs from the PCB's underside and the case is set from its top face, so the board's
   thickness moves the shell 0.16 mm either way): 9.34 × 3.86 mm (z −3.51 .. 0.35), with the receptacle's face flush
-  with the outer face. A printed cradle under each shell guards it; outside the board's outline it reaches z −1.6.
+  with the outer face. A printed cradle under each shell guards it; outside the board's outline it reaches z −1.8,
+  0.2 mm under the skirt.
   - **Plug depth:** a USB-C plug reaches 6.65 mm from its front to the overmold and a receptacle is at most 6.5 mm
     deep (GCT's mating drawings, e.g. USB4720), so a flush receptacle has 0.15 mm in hand. The receptacle's place
     relative to the case face varies ±0.26 mm (RSS: its legs in their slots, the PCB in the top part, the print's
@@ -115,7 +128,8 @@ ordered or printed: print the test pieces first (below).
     Check that a plug clicks home on the USB-C lobe test piece.
 - **Power switch cap (review 23):** a printed slider on the PCM12's lever, one per half (`split-tkl-print-switch-cap.stl`).
   The 3.6 × 1.8 mm knob, with six Ø1.0 mm dimples 0.15 mm deep for the thumb, stands 0.3 mm proud of the outer face
-  through a window in the bottom part; a flange behind the face keeps it in (0.6 mm into the lip).
+  through a window in the bottom part (in the waterfall's open zone: the wall stops either side); a flange behind the
+  face keeps it in (0.6 mm into the lip).
   - **The lever (rev10-7, C&K's drawing, https://www.farnell.com/datasheets/3762412.pdf p. I-47):** 1.3 mm wide, its
     positions ±0.75 mm (1.5 mm travel), its tip 3.1 mm ahead of the footprint origin, and 0.4–1.2 mm below the PCB's
     underside. LCSC's 3D model (`lib/3d/SW-SMD_PCM12SMTR.step`, used in the renders and the SolidCraft assembly) has it
@@ -127,9 +141,9 @@ ordered or printed: print the test pieces first (below).
     cap needs ±0.89 to throw the lever, the rest is room for misalignment.
   - It is 12 mm³ with a sub-millimetre fork: print it in resin (or FDM with a 0.2 mm nozzle), a few at a time.
 - **Space for the parts** (the 3D models in SolidCraft):
-  - radio module: 0.7 mm to the floor (0.39 worst case, above);
+  - radio module: 0.5 mm to the floor (0.35 worst case, above);
   - reset and boot buttons: 1.66 mm (0.3 mm with the 2.0 mm TS-1088 model used until review 23); a 1.5 mm pin hole under each, 2.9 mm apart (review 26: BOOT, `plates.py` `boot_hole`);
-  - battery: 5.2 mm, from the top plate's underside to its 1.0 mm floor (rev10-12).
+  - battery: 5.2 mm, from the top plate's underside to its 0.8 mm floor (rev10-12; 1.0 before the waterfall).
 - **Stabiliser cut-outs (rev10-5):** Kailh Choc V2 stabilisers, Keebio's plate-generator outline (housing 5.95 × 7.95,
   tab, and a 1.4 mm wire slot from stem to stem). The slot leaves a strip about 0.48 mm wide and 14 mm long between it
   and the stabilised key's switch cut-out (6 per keyboard): fine in resin; in FDM it is one 0.4 mm line (use a slicer with
@@ -137,6 +151,14 @@ ordered or printed: print the test pieces first (below).
   25): the wire's crossbar lies in it, about flush with the plate's top, and pivots in the housings' tabs; nothing of the
   stabiliser goes through the PCB but the two housing blocks (the board's old V1 wire slots are gone). It sits under the
   keycap's edge. `tools/tkl/check_stab_fit.py` checks the stabiliser model against these parts.
+- **Wire cover (13 Dec 2026, your request):** the wire slot is closed at the top between the two tab holes by a
+  **0.2 mm skin** (`STAB_SKIN`; 19.3 × 1.5 mm, the top part's first layer), so the crossbar can't lift out of the
+  housings' tabs. It stays open from below as a groove. 0.2 mm is all there is: the crossbar's top is ~0.2 mm under the
+  plate's top face (the stabiliser's flange sits on the plate), and the plate prints face down, so nothing can stand
+  proud of it. The skin touches the crossbar's top (check_stab_fit: contact, no overlap). **The wire then goes in from
+  below:** clip the housings in from the top, then, with the top part face down, lay the crossbar into the groove and
+  hook its legs into the sliders. Check on the two-key test piece with a real stabiliser that the wire goes in that way
+  (if its clips only take it from above, regenerate with `STAB_SKIN=0` for the open slot).
 - **Switch fit:** the plate's cut-outs print 14.10 mm (`CUT_ALLOW` 0.05 a side, rev10-2: the housing is
   13.95 ± 0.05 mm and printed holes come out small; tune it on the two-key test piece, e.g. 0.025 for resin; the
   board's `Eco2.User` cut-outs stay 14.0). The upper spacer leaves 0.1 mm round the 14.0 mm cut-out.
@@ -159,13 +181,13 @@ ordered or printed: print the test pieces first (below).
     (`print/preview-fasteners.png`; positions in `../kicad/split-tkl/README.md`, Mounting holes).
   - **Offset from the case face:** at least 3.9 mm for the hole centre (the nut recess keeps 0.8 mm of wall, the PCB pad
     0.5 mm to the board's edge); the corner holes H1 sit at 5.3 mm, which leaves 2.8 mm of plastic outside the head; H4 (y −116.0, by the space bars) at 4.05 mm, ~1.55 mm.
-  - The nut sits 0.3 mm inside the face (z −4.9 .. −2.9); the screw tip is at −4.8, with 1.9 mm of thread engaged.
+  - The nut sits 0.3 mm inside the bottom part's face (z −4.7 .. −2.7); the screw tip is at −4.8, with 2.0 mm of thread engaged. Right and left H4 keep 0.62 mm of the bottom part's own wall outside the recess, with the top part's wall outside that.
   - No washers: the upper spacer is solid round the screw.
   - The bottom part's hole above each nut is Ø3.2 (0.35 mm radial; rev10-1, was 2.9), so a small print-scale mismatch
     between the two parts (the nut is held by the bottom part, the countersink by the top) doesn't tip the head.
   - **Top inner corners:** the point of each half's outline furthest from a screw is the top corner by the split, by the
     USB-C ports (94 mm left, 113 mm right). Neither half takes a screw there (the right bar's USB power path leaves no
-    site even for M2 without re-routing it), so that corner is held by the skirt on its shoulder, the lap and the screws ~70 mm
+    site even for M2 without re-routing it), so that corner is held by the waterfall wall round the bottom part and the screws ~70 mm
     away. The module doesn't bear on the floor (0.39–0.7 mm clear, review 26), but the USB-C plugs load it: an
     angled unplug or a cable tug lifts the top part and PCB off the rim there (rev10-12). So a strip of thin double-sided
     tape on the rim in that corner is part of the build (assembly step 5); flatten a warped bottom part first. Next board
@@ -173,27 +195,31 @@ ordered or printed: print the test pieces first (below).
 - **Magnets (rev10-12):** three **10 × 2 × 2 mm N52 block magnets** per half, magnetised through the 2 mm (across the
   split face), hold joined halves together (the split steps already lock them front to back; only pulling apart was
   free). **Slots inside the case** (13 Dec 2026, your request: no magnet showing underneath): 10.2 × 2.2 mm in the
-  bottom part, open to its top (under the PCB), on a 0.4 mm floor, so the bottom face stays closed; the magnet's top is
-  at z −2.6 with 0.2 mm of glue under it. The pole face is 0.6 mm behind the split
-  face (1.2 mm gap between partners): one on the lower split face (y −105.7), two on the upper (y −19.5 and −6.0), at
-  the same places on both halves, ~34 mm from the radio module (the nearest steel screw, left H2, ~41 mm; right ~60 mm). `MAG_SCAN=1` lists the
-  sites where a pocket keeps 0.6 mm of wall all round. Pull force through the 1.2 mm gap: unverified, check it on a
-  split-edge test piece (or use 10 × 3 × 2 mm in deeper pockets if it's weak).
+  bottom part, open to its top (under the PCB) and towards the split face, on a 0.4 mm floor, so the bottom face stays
+  closed; the magnet's top is at z −2.4 with 0.2 mm of glue under it. The top part's wall closes each slot's open side
+  (waterfall): the pole face is **0.85 mm behind the split face** (the 0.7 mm wall and the 0.15 mm fit gap; the magnet
+  is pulled against the wall), so partners are 1.7 mm apart (was 1.2 with a 0.6 mm face wall in the bottom part).
+  One on the lower split face (y −105.7), two on the upper (y −19.5 and **−6.4**, was −6.0: the wall's fit gap moved
+  the slot's end), at the same places on both halves, ~34 mm from the radio module (the nearest steel screw, left H2,
+  ~41 mm; right ~60 mm). `MAG_SCAN=1` lists the sites where a pocket keeps 0.6 mm of wall all round. Pull force
+  through the 1.7 mm gap: unverified, and lower than through 1.2 mm; check it on a split-edge test piece (or use
+  10 × 3 × 2 mm in deeper pockets if it's weak).
 - **Bed size:** the bottom parts are 202.3 × 121.35 mm (left) and **226.1 × 121.35 mm (right)**: a bed of at least
   230 × 125 mm, long axis along X (a 220 × 220 bed doesn't take the right half, even diagonally).
-- **Board thickness:** the walls and bosses under the PCB stop `Z_RELIEF` (0.2 mm) below the rim, so a board up to
-  1.8 mm can't hold the seam open; on a 1.6 mm board the inner screws (H2, H3, H5) pull the parts 0.2 mm together
-  (a harmless preload). The boards arrive before you print: measure them and regenerate with `Z_RELIEF=` max(0, t − 1.6 + 0.05) (the generator refuses a negative value: it would lift the rim into the skirt).
-- **Feet:** four stick-on feet per half (8 in all), ≥ 1 mm, at the outer corners, clear of the RESET / BOOT pin holes.
+- **Board thickness:** see "One datum" above: the bottom part rides on the PCB's underside, so any board from 1.44 to
+  1.76 mm closes the case without regenerating.
+- **Feet:** four stick-on feet per half (8 in all), ≥ 1 mm, at the outer corners, clear of the RESET / BOOT pin holes
+  (on the bottom part, 0.2 mm up inside the wall's edge: a 1 mm foot stands 0.8 mm proud of it).
   - `FASTENER=insert` makes heat-set insert holes instead: 3.2 × 3.2 mm from the top face, for M2.5 × 3 inserts with
     a 3.5 mm OD, and M2.5 × 6 screws. That's FDM only: resin doesn't melt.
 - **No locating pin (13 Dec 2026, your request):** the Ø2.5 mm pin through the PCB's LOC1 hole printed too coarsely to
-  fit. The skirt locates the PCB and the lap (above) locates the two parts. The board's LOC1 hole (Ø2.6 NPTH) is left
+  fit. The skirt locates the PCB and the waterfall wall (above) locates the two parts. The board's LOC1 hole (Ø2.6 NPTH) is left
   unused.
 - **Test pieces before the full parts:**
   - two keys with the plate thickness (the cut-out fit, `CUT_ALLOW`);
   - a nut recess (press fit);
-  - a stretch of the lap (the skirt over the bottom part's rebate, 0.15 mm a side);
+  - a corner of the waterfall wall with the bottom part's edge in it (0.15 mm a side), and a USB-C port's riser;
+  - a stabiliser with its wire fitted from below under the 0.2 mm cover;
   - the switch cap on a PCM12 (the fork's fit, the knob's travel): **print this first**, with fork widths in 0.05 mm
     steps either side of 1.58 (`CAP_FORK_CLR`);
   - a PCB corner and a USB-C lobe dropping into the skirt (tune the print's XY scale on the hole-to-hole test first);
@@ -219,21 +245,21 @@ the assembled STLs into SolidCraft with `file.insert_step` / `file.insert_mesh`,
 ## Assembly order
 
 0. Flash the firmware over each half's main USB-C port (hold BOOT, press RESET, release BOOT: the ESP32-S3's ROM bootloader; review 26) and test the half before casing it. The bottom part's two pin holes reach RESET and BOOT once it is cased.
-1. Fit the stabilisers (Kailh Choc V2) in the top part: they can't be reached once the switches are soldered. Lay the PCB into the top part (it drops inside the skirt), push the 90 switches
+1. Fit the stabilisers (Kailh Choc V2) in the top part: they can't be reached once the switches are soldered. Clip the housings in from the top, then turn the top part face down and fit each wire from below, its crossbar in the groove under the plate's wire cover. Lay the PCB into the top part (it drops inside the skirt), push the 90 switches
    through the top part into the PCB (the hooks don't latch: hold the top part, switches and PCB together and solder a few
    corner switches first) and solder them from below: the switches now hang the PCB from the top part.
 2. With the board face down, drop the switch cap onto SW101's lever (notch onto the lever, knob towards the edge).
 3. Press the 5 nuts into the bottom part's recesses (a drop of CA glue in a resin print).
 4. Stick a 0.5–1 mm foam pad on the battery floor, drop the cell into the pocket, run its leads along the channel and solder them to J103's back pads.
-   Glue the magnets into their slots in the bottom parts (a drop of CA or epoxy, pushed down onto the slot's floor): the left half's three first, all the same pole outwards; then
+   Glue the magnets into their slots in the bottom parts (a drop of CA or epoxy, pushed down onto the slot's floor and out against its open side, flush with the bottom part's edge): the left half's three first, all the same pole outwards; then
    butt the bottom parts together, let each right magnet snap onto its partner through the split faces, and push it straight down its slot without turning it.
-5. Put a strip of thin double-sided tape on the rim at the top corner by the USB-C ports. Lay the bottom part on (its outer wall drops inside the skirt's lap, the cap's flange drops behind the lip) and fit the five M2.5 × 7
+5. Put a strip of thin double-sided tape on the rim at the top corner by the USB-C ports. Lower the bottom part into the top part's wall (the risers go in round the USB-C shells, the cap's flange drops behind the lip) and fit the five M2.5 × 7
    countersunk screws from the top. Snug them (right H4: 2.47 mm of plate to the space bar's stabiliser cut-out).
 
 ## Before ordering
 
 - [ ] Print the test pieces (above), the switch cap first; set the print's XY scale from the hole-to-hole test.
 - [ ] Check the switch cap's fork on a PCM12SMTR and measure the cells (≤ 20.5 mm wide); regenerate if either differs.
-- [ ] Measure the boards' thickness and regenerate with `Z_RELIEF` (above); print a split-edge piece with two magnets and check the pull.
+- [ ] Print a split-edge piece with two magnets and check the pull through the 1.7 mm gap.
 - [ ] Per keyboard: 10 × M2.5 × 7 countersunk (head Ø5.0), 10 × DIN 934 M2.5 nuts, 6 × 10 × 2 × 2 mm N52 magnets (magnetised through 2 mm), a 0.5–1 mm foam pad per cell, a 1.5 mm hex bit, stick-on feet
       ≥ 1 mm.

@@ -1,29 +1,29 @@
 {
  "parts": {
   "left": {
-   "top_volume_mm3": 29043.6,
-   "bottom_volume_mm3": 34115.3,
+   "top_volume_mm3": 30502.8,
+   "bottom_volume_mm3": 28177.4,
    "top_bbox": [
-    -1.3,
-    -120.05,
-    -2.6,
-    201.025,
-    1.3,
-    2.2
-   ],
-   "bottom_bbox": [
     -1.3,
     -120.05,
     -5.2,
     201.025,
     1.3,
+    2.2
+   ],
+   "bottom_bbox": [
+    -0.45,
+    -119.2,
+    -5.0,
+    200.175,
+    1.3,
     -1.6
    ],
-   "top_genus": 51,
-   "bottom_genus": 6,
+   "top_genus": 53,
+   "bottom_genus": 7,
    "upper_on_plate_mm2": 0.0,
    "walls_on_floor_mm2": 0.0,
-   "walls_area": 3222.1,
+   "walls_area": 2501.3,
    "upper_area": 10020.3,
    "boss_wall_mm": {
     "H1": 0.6,
@@ -49,13 +49,14 @@
      ],
      [
       196.262,
-      -6.0
+      -6.4
      ]
     ],
-    "pole_face_behind_split_mm": 0.6,
+    "pole_face_behind_split_mm": [
+     0.85
+    ],
     "slot_floor_mm": 0.4,
-    "magnet_top_z": -2.6,
-    "lap_bottom_z": -2.6
+    "magnet_top_z": -2.4
    },
    "nut_rot_deg": {
     "H1": 30,
@@ -64,16 +65,23 @@
     "H4": 0,
     "H5": 30
    },
+   "nut_to_bottom_part_edge_mm": {
+    "H1": 1.87,
+    "H2": 8.21,
+    "H3": 19.23,
+    "H4": 0.62,
+    "H5": 47.78
+   },
    "deep_on_floor_mm2": 0.0,
    "battery_height_mm": 5.2,
-   "battery_floor_mm": 1.0,
+   "battery_floor_mm": 0.8,
    "module_floor_mm": 0.4,
    "module_pocket_mm2": 415.4,
-   "module_clearance_worst_mm": 0.39,
-   "module_clearance_nominal_mm": 0.7,
+   "module_clearance_worst_mm": 0.35,
+   "module_clearance_nominal_mm": 0.5,
    "overall_mm": 7.4,
    "floor_deep_mm": 0.4,
-   "floor_shallow_mm": 1.2,
+   "floor_shallow_mm": 1.0,
    "screw": "M2.5 x 7 countersunk, tip -4.8",
    "fastener": "nut",
    "usb": {
@@ -113,7 +121,7 @@
     }
    },
    "skirt": {
-    "volume_mm3": 1427.7,
+    "volume_mm3": 2875.6,
     "min_w_mm": [
      0.55,
      0.45
@@ -123,13 +131,32 @@
      0.25
     ]
    },
-   "lap": {
-    "h_mm": 1.0,
-    "clr_mm": 0.15,
-    "engaged_mm": 0.8,
-    "length_mm": 624.3,
+   "wall": {
+    "min_w_mm": 0.55,
+    "z": [
+     -5.200000000000001,
+     0.0
+    ],
+    "fit_clr_mm": 0.15,
+    "bottom_recess_mm": 0.2,
+    "tongue_gap_mm": 0.2,
+    "length_mm": 622.5,
     "to_parts_mm": 0.15,
     "share_of_perimeter": 0.94
+   },
+   "stab_wire_cover": {
+    "skin_mm": 0.2,
+    "slots": 2,
+    "cover_mm": [
+     [
+      19.34,
+      1.5
+     ],
+     [
+      19.34,
+      1.5
+     ]
+    ]
    },
    "switch_cap": {
     "w": 3.6,
@@ -157,6 +184,7 @@
     "genus": 0,
     "overhang_mm2": 1.896
    },
+   "pcb_support_mm2": 2446.9,
    "grid": {
     "rib_w_mm": 1.0,
     "rib_clr_mm": 0.5,
@@ -170,53 +198,52 @@
      -22.48,
      -10.588
     ],
-    "rib_area_kept": 0.812,
-    "ribs_mm2": 1853.6
+    "rib_area_kept": 0.818,
+    "ribs_mm2": 1840.6
    },
    "nut_z": [
-    -4.9,
-    -2.9
+    -4.7,
+    -2.7
    ],
-   "thread_engaged_mm": 1.9,
+   "thread_engaged_mm": 2.0,
    "top_overhang_mm2": 13.31,
    "top_overhang_z": [
     0.3,
-    0.95,
-    1.2,
-    4.8
+    0.95
    ],
-   "top_triangles": 25404,
+   "top_triangles": 25958,
    "bottom_overhang_mm2": 74.75,
    "bottom_overhang_z": [
-    1.2,
-    2.3
+    1.0,
+    2.3,
+    3.2
    ],
-   "bottom_triangles": 13188
+   "bottom_triangles": 24708
   },
   "right": {
-   "top_volume_mm3": 32481.0,
-   "bottom_volume_mm3": 37333.5,
+   "top_volume_mm3": 34003.6,
+   "bottom_volume_mm3": 30917.8,
    "top_bbox": [
-    186.737,
-    -120.05,
-    -2.6,
-    412.875,
-    1.3,
-    2.2
-   ],
-   "bottom_bbox": [
     186.737,
     -120.05,
     -5.2,
     412.875,
     1.3,
+    2.2
+   ],
+   "bottom_bbox": [
+    187.587,
+    -119.2,
+    -5.0,
+    412.025,
+    1.3,
     -1.6
    ],
-   "top_genus": 55,
-   "bottom_genus": 5,
+   "top_genus": 59,
+   "bottom_genus": 7,
    "upper_on_plate_mm2": 0.0,
    "walls_on_floor_mm2": 0.0,
-   "walls_area": 3357.0,
+   "walls_area": 2629.9,
    "upper_area": 11344.8,
    "boss_wall_mm": {
     "H1": 0.6,
@@ -242,31 +269,39 @@
      ],
      [
       196.262,
-      -6.0
+      -6.4
      ]
     ],
-    "pole_face_behind_split_mm": 0.6,
+    "pole_face_behind_split_mm": [
+     0.85
+    ],
     "slot_floor_mm": 0.4,
-    "magnet_top_z": -2.6,
-    "lap_bottom_z": -2.6
+    "magnet_top_z": -2.4
    },
    "nut_rot_deg": {
     "H1": 30,
-    "H2": 0,
+    "H2": 30,
     "H3": 30,
     "H4": 0,
     "H5": 30
    },
+   "nut_to_bottom_part_edge_mm": {
+    "H1": 1.87,
+    "H2": 8.21,
+    "H3": 19.23,
+    "H4": 0.62,
+    "H5": 47.78
+   },
    "deep_on_floor_mm2": 0.0,
    "battery_height_mm": 5.2,
-   "battery_floor_mm": 1.0,
+   "battery_floor_mm": 0.8,
    "module_floor_mm": 0.4,
    "module_pocket_mm2": 415.4,
-   "module_clearance_worst_mm": 0.39,
-   "module_clearance_nominal_mm": 0.7,
+   "module_clearance_worst_mm": 0.35,
+   "module_clearance_nominal_mm": 0.5,
    "overall_mm": 7.4,
    "floor_deep_mm": 0.4,
-   "floor_shallow_mm": 1.2,
+   "floor_shallow_mm": 1.0,
    "screw": "M2.5 x 7 countersunk, tip -4.8",
    "fastener": "nut",
    "usb": {
@@ -306,7 +341,7 @@
     }
    },
    "skirt": {
-    "volume_mm3": 1479.7,
+    "volume_mm3": 2979.6,
     "min_w_mm": [
      0.55,
      0.45
@@ -316,13 +351,40 @@
      0.25
     ]
    },
-   "lap": {
-    "h_mm": 1.0,
-    "clr_mm": 0.15,
-    "engaged_mm": 0.8,
-    "length_mm": 652.9,
+   "wall": {
+    "min_w_mm": 0.55,
+    "z": [
+     -5.200000000000001,
+     0.0
+    ],
+    "fit_clr_mm": 0.15,
+    "bottom_recess_mm": 0.2,
+    "tongue_gap_mm": 0.2,
+    "length_mm": 651.1,
     "to_parts_mm": 0.15,
     "share_of_perimeter": 0.94
+   },
+   "stab_wire_cover": {
+    "skin_mm": 0.2,
+    "slots": 4,
+    "cover_mm": [
+     [
+      19.34,
+      1.5
+     ],
+     [
+      19.34,
+      1.5
+     ],
+     [
+      19.34,
+      1.5
+     ],
+     [
+      19.34,
+      1.5
+     ]
+    ]
    },
    "switch_cap": {
     "w": 3.6,
@@ -350,6 +412,7 @@
     "genus": 0,
     "overhang_mm2": 1.896
    },
+   "pcb_support_mm2": 2589.8,
    "grid": {
     "rib_w_mm": 1.0,
     "rib_clr_mm": 0.5,
@@ -363,32 +426,32 @@
      -22.48,
      -10.588
     ],
-    "rib_area_kept": 0.797,
-    "ribs_mm2": 1958.7
+    "rib_area_kept": 0.802,
+    "ribs_mm2": 1945.7
    },
    "nut_z": [
-    -4.9,
-    -2.9
+    -4.7,
+    -2.7
    ],
-   "thread_engaged_mm": 1.9,
+   "thread_engaged_mm": 2.0,
    "top_overhang_mm2": 13.31,
    "top_overhang_z": [
     0.3,
-    1.2,
-    4.8
+    1.2
    ],
-   "top_triangles": 25888,
+   "top_triangles": 26724,
    "bottom_overhang_mm2": 74.75,
    "bottom_overhang_z": [
-    1.2,
-    2.3
+    1.0,
+    2.3,
+    3.2
    ],
-   "bottom_triangles": 13680
+   "bottom_triangles": 25490
   }
  },
  "params": {
   "GEO": ".work/plates/geo.json",
-  "PLATES": ".work/plates/plates.json",
+  "PLATES": ".work/grid/plates.json",
   "OUT": "Hardware/case/print",
   "FASTENER": "nut",
   "Z_TOP": 2.2,
@@ -399,7 +462,7 @@
   "SOLDER_T": 0.1,
   "PCB_T_MAX": 1.76,
   "FLOOR": 0.4,
-  "BATT_FLOOR": 1.0,
+  "BATT_FLOOR": 0.8,
   "SHALLOW": 2.4,
   "TALLEST_OTHER": 2.0,
   "Z_BOT": -5.200000000000001,
@@ -420,12 +483,14 @@
   "PART_GAP": 0.2,
   "SCREW_L": 7,
   "CUT_ALLOW": 0.05,
-  "Z_RELIEF": 0.2,
+  "FIT_CLR": 0.15,
+  "BOT_RECESS": 0.2,
+  "TONGUE_GAP": 0.2,
+  "STAB_SKIN": 0.2,
   "MAG_L": 10.0,
   "MAG_T": 2.0,
   "MAG_H": 2.0,
   "MAG_CLR": 0.1,
-  "MAG_BACK": 0.6,
   "MAG_WALL": 0.6,
   "MAG_GLUE": 0.2,
   "MAG_END": 1.5,
@@ -435,8 +500,6 @@
   "RIB_CLR": 0.5,
   "RIB_MIN": 4.0,
   "GAP_FILL": 1.2,
-  "LAP_H": 1.0,
-  "LAP_CLR": 0.15,
   "SEG": 48,
   "SIMPLIFY": 0.01,
   "CRADLE_W": 0.8,
@@ -472,6 +535,7 @@
   "UHW": 4.67,
   "SWX": 285.5625,
   "SWY": -2.2,
+  "ZB": -5.000000000000001,
   "S": 5.0,
   "W": 1150,
   "H": 626
