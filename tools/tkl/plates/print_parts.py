@@ -15,21 +15,24 @@ supports.  The only overhangs are the ceilings of the nut recesses, ~5 mm bridge
 reaches above the PCB, and grips each switch housing (0.1 mm round the 14.0 cut-out, clip reliefs at the middle of each side; plates.py keep_above).  Walls narrower
 than PRINT_WEB are removed; islands stay (they stand on the plate).
 
+Under the PCB (2026-12-13, the user's request): a grid of RIB_W ribs, not a pocket round each part, so a part a little
+off its place (or a printed PCB mock-up) still clears the case.  The ribs run along the key cells' edges: straight
+across the half between the rows, and between neighbouring keys in each row where they keep most room from the parts
+(the rows are staggered, so these don't line up from row to row).  A rib keeps RIB_CLR from every part body (plates.py
+keep_body) and is cut where it can't.  The outer wall, the screw bosses and the magnet blocks complete it.
+
 Fastening: M2.5 countersunk screws from the top into hex nuts pressed into recesses in the bottom part's underside
 (FASTENER=nut, the default), or into heat-set inserts from its top face (FASTENER=insert; FDM only, resin doesn't melt).
-Location: two pins on the bottom part, through the PCB (a round hole and a slot, NPTH) into the top part.  The round
-hole near the middle of the half, the slot as far from it as the board allows, pointing at it, so the print's
-shrinkage runs along the slot.  The scan for those sites (solid in both parts, clear of copper, parts, keep-outs and
-the edge) is written to locate.json with a candidate map; PINS_LEFT / PINS_RIGHT="x,y;x,y" (case frame) override.
-Since review 23 the boards carry the holes (LOC1 round, LOC2 slot, tools/tkl/eco_stab_pins.py): then those are used,
-and checked against the scan's sites.
+Location (2026-12-13, the user's request: the locating pin was too fine to print true; it is gone): the top part's
+skirt locates the PCB, and it hangs LAP_H below the PCB over a rebate in the bottom part's outer wall, so the walls
+locate the two parts on each other (LAP_CLR a side).  The PCB's LOC1 hole is unused.
 
 Usage (shapely + manifold3d + Pillow, .work/venv-geo):
     python print_parts.py GEO.json PLATES.json OUT_DIR
-Magnets (rev10-12): three block-magnet pockets per half in the split face (MAGNETS), open to the bottom face.
+Magnets (rev10-12): three block-magnet slots per half behind the split face (MAGNETS), open upwards under the PCB (2026-12-13).
 
-Writes OUT_DIR/split-tkl-print-{top,bottom}-{left,right}.stl (print orientation, bed at z 0, mm), locate.json,
-print.json (volumes, checks) and previews."""
+Writes OUT_DIR/split-tkl-print-{top,bottom}-{left,right}.stl (print orientation, bed at z 0, mm), print.json
+(volumes, checks) and previews."""
 import sys, os, json, math
 import numpy as np
 from shapely.geometry import Polygon, MultiPolygon, Point, LineString, box
@@ -64,10 +67,6 @@ INSERT_HOLE, INSERT_DEPTH = 3.2, 3.2    # heat-set insert M2.5 x 3.0 (OD 3.5): p
 BOSS_WALL = 0.6                         # material round a recess / insert hole
 MIN_BOSS_WALL, PART_GAP = 0.4, 0.2      # where a part is nearer: the wall left, and the gap to the part
 SCREW_L = {'nut': 7, 'insert': 6}[FASTENER]   # M2.5 countersunk (ISO 10642): x 7 into the nut, x 6 into an insert
-PIN_D = 2.5                             # locating pins: > 2 mm (the user: reliable at this size), radius 0.05 under
-PIN_HOLE = 2.6                          # the PCB's NPTH holes / slot width and the top part's holes
-PIN_HOLE_TOP = 2.9                      # design review 2: the top part's pin hole (the switches locate the top part; the
-                                        # tight fit is in the PCB's 2.6 mm hole only)
 CUT_ALLOW = float(os.environ.get('CUT_ALLOW', 0.05))   # rev10-2: the plate's cut-outs this much larger each side in the
                                         # print (14.0 -> 14.10; the housing is 13.95 +/- 0.05 and printed holes come out
                                         # small: tune on the two-key test piece, e.g. 0.025 for resin)
@@ -76,22 +75,28 @@ Z_RELIEF = float(os.environ.get('Z_RELIEF', 0.2))   # rev10-12: settable; with t
                                         # up to 1.76; rev10-1, was 0.15)
 # rev10-12: magnets hold the joined halves together (the split steps lock y; only x was free).  Block magnets
 # MAG_L x MAG_T x MAG_H (N52 10 x 2 x 2, magnetised through MAG_T), long axis along the split face, the pole face
-# MAG_BACK behind it, in pockets open to the bottom face (glued in from below; opposite poles on the two halves).
+# MAG_BACK behind it.  2026-12-13 (the user's request: no magnet showing on the bottom): each sits in a slot open to the
+# bottom part's top (under the PCB), MAG_FLOOR of floor under it; dropped in and glued before the top part goes on
+# (opposite poles on the two halves).
 # MAGNETS: (x of the split face, y of the pocket's centre), case frame, the same on both halves; MAG_SCAN=1 prints the
 # y ranges where a pocket fits on each half.
 MAG_L, MAG_T, MAG_H = 10.0, 2.0, 2.0
 MAG_CLR, MAG_BACK, MAG_WALL, MAG_GLUE = 0.1, 0.6, 0.6, 0.2   # pocket clearance per side; face wall; wall round the
                                         # rest of the pocket (and to a nut recess); extra depth for glue
 MAG_END = 1.5                           # pocket wall to the end of its face segment (the step's fillet)
+MAG_FLOOR = 0.4                         # the slot's floor (2 layers): the bottom face stays closed
 MAGNETS = [(201.025, -105.7), (196.262, -19.5), (196.262, -6.0)]   # MAG_SCAN, both halves: x 201.025 y -110.05..-101.3,
                                         # x 196.262 y -19.85..-5.55; ~34 mm from the radio module's edge (the nearest steel screw, left H2: ~41)
-PIN_TOP = 0.8                           # pin top (z), 0.8 into the top part's 1.0 mm spacer; 0.3 chamfer
-SLOT_EXTRA = 1.0                        # slot longer than the pin
-PIN_M_BOT, PIN_M_TOP = 0.8, 0.6         # material round a pin (bottom part) / pin hole (top part)
-PIN_CU = 0.35                           # hole edge to copper (tracks, vias, pads); the pour flows round it
-PIN_EDGE = 0.8                          # hole edge to the board edge and its cut-outs
-PIN_SCREW = 5.0                         # pin to a screw hole centre
-CENTRE_R = 30.0                         # the round hole within this of the half's centre
+# 2026-12-13 (the user's request): a grid of ribs under the PCB instead of a pocket round each part
+PITCH = 19.05                           # the key grid: ribs between the rows and between neighbouring keys
+RIB_W = 1.0                             # rib width (2-3 lines of a 0.4 nozzle)
+RIB_CLR = 0.5                           # rib to a part body (courtyard / pad hull / body outline, switch pins + joint)
+RIB_MIN = 4.0                           # mm^2: shorter rib stubs are dropped
+GAP_FILL = 1.2                          # slots narrower than this between ribs and walls are filled (unprintable)
+# 2026-12-13 (the user's request): no locating pin; the outer wall aligns the parts.  The skirt hangs LAP_H below the
+# PCB's underside over a rebate in the bottom part's outer wall; LAP_CLR between the skirt and the wall inside it
+LAP_H = float(os.environ.get('LAP_H', 1.0))
+LAP_CLR = 0.15                          # the user (2026-12-13): 0.15 mm is a sound printed-to-printed clearance on their printer
 SEG = 48                                # circle segments
 SIMPLIFY = 0.01                         # outline tolerance (mm) of the walls and the upper spacer: smaller meshes
 # review 23: USB-C receptacles flush with the outer face (eco_usb_flush.py).  The case encloses each shell (a stadium,
@@ -105,7 +110,7 @@ PART_M_USB = 0.3                        # cradle kept this far from other parts'
 LEG_ZONE = (4.3, 6.5, 0.6)              # cradle cleared 0.6 mm deep under the PCB from |x| 4.3 to 6.5 (shell wings and legs)
 # review 23: the PCB recessed inside the case (plates.py PCB_RECESS, `pcb_outline`): a skirt on the top part, z -1.6 .. 0,
 # from PCB_CLR outside the PCB's edge to the outer face (PCB_CLR_USB at the lobes round the USB-C legs, where the board
-# stays 0.7 mm behind the face).  The skirt and the switches in the top plate locate the PCB; one pin (LOC1) remains.
+# stays 0.7 mm behind the face).  The skirt and the switches in the top plate locate the PCB (the LOC1 pin is gone).
 PCB_CLR, PCB_CLR_USB = 0.3, 0.25     # design review 2: JLC outline +/-0.2 and the print's scale (was 0.2 / 0.1);
                                      # rev10-1: 0.25 at the USB lobes too (was 0.15; the skirt there is 0.45 wide)
 USB_CLR_Z = 0.15                     # rev10-1: the USB opening this much taller above and below the shell's USB_CLR: the
@@ -224,7 +229,7 @@ def overhangs(tri, n, bed=0.0, nz=-0.75):
     return float(a.sum()), tri[sel].mean(axis=1), a
 
 
-report, locate = {}, {}
+report = {}
 for side in ('left', 'right'):
     pp = PL[side]['print']
     plate = U(pp['plate']); sideops = U(pp['sideops'])
@@ -239,12 +244,43 @@ for side in ('left', 'right'):
     pinholes = unary_union([disc(rx, ry, rd), disc(bx_, by_, bd)])      # RESET and (review 26) BOOT
     rim = lambda extra, cut=usb: plate.difference(plate.buffer(-RIM_W, join_style=2)).difference(cut).difference(extra)
 
-    # ---- 2D: the walls under the PCB and the upper spacer
+    # ---- 2D: the walls under the PCB (a grid of ribs, 2026-12-13) and the upper spacer
     pcb_out = U(pp['pcb_outline']); lobes = U(pp['pcb_lobes'])
     sw = next(fp for fp in G[side]['fps'] if fp['ref'] == 'SW101'); SWX, SWY = sw['pos']   # power switch (case frame)
-    walls = opened(plate.difference(usb).difference(keep_b), PRINT_WEB)
-    edge_rim = plate.difference(pcb_out.buffer(-RIM_W, join_style=2)).difference(keep_b).difference(usb)   # under the PCB's edge
-    walls = unary_union([walls, rim(Polygon()), opened(edge_rim, PRINT_WEB)])
+    body = U(pp['keep_body']); deep2d = U(pp['keep_deep'])
+    no_rib = unary_union([body.buffer(RIB_CLR, 16), deep2d.buffer(RIB_CLR, 16), usb])
+    keys = [tuple(fp['pos']) for fp in G[side]['fps'] if fp['lib'].startswith('SW_Kailh_Choc')]
+    rows = sorted({round(y, 1) for x, y in keys}); Hp = PITCH / 2
+    bx0, by0, bx1, by1 = plate.bounds
+    hy = []
+    for y in sorted(r + sd * Hp for r in rows for sd in (-1, 1)):   # the rows' edges (a row's top is the next one's bottom)
+        if not hy or y - hy[-1] > 1.0:
+            hy.append(round(y, 2))
+    hy.append(round((max(rows) + Hp + by1) / 2, 3))      # one more across the top strip (bar, battery)
+    lines = [box(bx0, y - RIB_W / 2, bx1, y + RIB_W / 2) for y in hy]
+
+    def best_x(xa, xb, y0, y1):
+        """the x between two keys (their bodies' edges) where a rib from y0 to y1 keeps most room from the parts"""
+        lo, hi = xa + 6.0, xb - 6.0
+        near = body.intersection(box(lo - 3, y0, hi + 3, y1))
+        mid = (xa + xb) / 2
+        cand = [lo + k * 0.05 for k in range(int((hi - lo) / 0.05) + 1)] or [mid]
+        score = lambda x: (round(min(near.distance(box(x - RIB_W / 2, y0, x + RIB_W / 2, y1)), 3.0), 2) if not near.is_empty else 3.0,
+                           -abs(x - mid))
+        return max(cand, key=score)
+    vx = {}
+    for r in rows:
+        xs = sorted(x for x, y in keys if round(y, 1) == r)
+        vx[r] = [best_x(xa, xb, r - Hp, r + Hp) for xa, xb in zip(xs, xs[1:])]
+        lines += [box(x - RIB_W / 2, r - Hp, x + RIB_W / 2, r + Hp) for x in vx[r]]
+    rt = max(rows)                                       # the top row's ribs carry on up through the top strip
+    lines += [box(x - RIB_W / 2, rt + Hp, x + RIB_W / 2, by1) for x in vx[rt]]
+    grid = unary_union(lines).intersection(plate)
+    grid_ribs = grid.difference(no_rib)
+    grid_ribs = unary_union([q for q in polys(opened(grid_ribs, PRINT_WEB)) if q.area >= RIB_MIN])
+    rib_kept = round(grid_ribs.area / grid.area, 3)
+    edge_rim = plate.difference(pcb_out.buffer(-RIM_W, join_style=2)).difference(body.buffer(RIB_CLR, 16)).difference(usb)   # under the PCB's edge
+    walls = unary_union([grid_ribs, rim(Polygon()), opened(edge_rim, PRINT_WEB)])
     boss_r = (NUT_AF_RECESS / math.sqrt(3) if FASTENER == 'nut' else INSERT_HOLE / 2) + BOSS_WALL
     boss_need, boss_wall, nut_rot = {}, {}, {}
     for h, (x, y) in holes.items():
@@ -257,18 +293,8 @@ for side in ('left', 'right'):
         assert wall >= MIN_BOSS_WALL, (side, h, 'recess too near a part: wall %.2f' % wall)
         boss_need[h] = disc(x, y, 2 * boss_r).difference(hard.buffer(PART_GAP, 16))
         boss_wall[h] = round(min(wall, BOSS_WALL), 2)
-    walls = unary_union([walls] + list(boss_need.values())).intersection(plate.difference(usb))
-    walls = unary_union([p for p in polys(walls) if p.area >= MIN_ISLAND]).simplify(SIMPLIFY, preserve_topology=True)
-    upper = opened(plate.difference(keep_a), PRINT_WEB)
-    upper = unary_union([upper, rim(Polygon(), Polygon())]).intersection(top_plate.buffer(1e-4))
-    upper = unary_union([p for p in polys(upper) if p.area >= MIN_ISLAND]).simplify(SIMPLIFY, preserve_topology=True)
-    upper = upper.intersection(top_plate.buffer(-1e-4)).buffer(0) if upper.difference(top_plate).area > 1e-6 else upper
-    hard_rim = hard.difference(unary_union([box(x - 6.5, FACE - RIM_W - 0.01, x + 6.5, FACE + 1) for x in up['x']] +   # see plates.py
-                                           [box(SWX - 4.5, FACE - RIM_W - 0.01, SWX + 4.5, FACE + 1)]))   # the lever: the cap's pocket
-    clash = walls.intersection(hard_rim).area
-    assert clash < 1e-3, (side, 'walls hit a part', clash)
 
-    # ---- magnets in the split face (rev10-12)
+    # ---- magnets in the split face (rev10-12): a solid block round each pocket
     pb_ = plate.bounds; split_x = pb_[2] if side == 'left' else pb_[0]
     s_in = -1 if side == 'left' else 1                 # into the half from its split face
     ex = list(plate.exterior.coords)
@@ -277,16 +303,18 @@ for side in ('left', 'right'):
              and plate.contains(Point(a[0] + s_in * 0.3, (a[1] + b[1]) / 2))]
     nuts = unary_union([hexagon(x, y, NUT_AF_RECESS, nut_rot[h]) if FASTENER == 'nut' else disc(x, y, INSERT_HOLE)
                         for h, (x, y) in holes.items()])
+    floor_full_2d = bottom_plate.difference(pinholes)
     def mag_pocket(xf, yc):
         x0, x1 = sorted((xf + s_in * MAG_BACK, xf + s_in * (MAG_BACK + MAG_T + 2 * MAG_CLR)))
         return box(x0, yc - MAG_L / 2 - MAG_CLR, x1, yc + MAG_L / 2 + MAG_CLR)
+    def mag_block(xf, yc):
+        return mag_pocket(xf, yc).buffer(MAG_WALL, join_style=2).intersection(plate)
     def mag_ok(xf, yc):
         f = [fc for fc in faces if abs(fc[0] - xf) < 1e-3 and fc[1] + MAG_END <= yc - MAG_L / 2 - MAG_CLR and yc + MAG_L / 2 + MAG_CLR <= fc[2] - MAG_END]
         if not f:
             return False
-        q = mag_pocket(xf, yc).buffer(MAG_WALL, join_style=2).intersection(plate)
-        return q.difference(walls).area < 1e-4 and q.difference(floor_full_2d).area < 1e-4 and mag_pocket(xf, yc).distance(nuts) >= MAG_WALL
-    floor_full_2d = bottom_plate.difference(pinholes)
+        q = mag_block(xf, yc)
+        return q.intersection(no_rib).area < 1e-4 and q.difference(floor_full_2d).area < 1e-4 and mag_pocket(xf, yc).distance(nuts) >= MAG_WALL
     if os.environ.get('MAG_SCAN'):
         for xf, y0, y1 in faces:
             ok = [round(y0 + i * 0.25, 2) for i in range(int((y1 - y0) / 0.25) + 1) if mag_ok(xf, y0 + i * 0.25)]
@@ -299,69 +327,30 @@ for side in ('left', 'right'):
             print('MAG_SCAN', side, 'face x %.3f y %.2f..%.2f:' % (xf, y0, y1), runs or 'none')
     for xf, yc in MAGNETS:
         assert mag_ok(xf, yc), (side, 'magnet pocket invalid', xf, yc)
+    blocks = unary_union([mag_block(xf, yc) for xf, yc in MAGNETS])
 
-    # ---- locating pins: candidate map
-    gb = G[side]
-    board = U(gb['outline'])
-    locs = {fp['ref']: tuple(fp['pos']) for fp in gb['fps'] if fp['lib'].startswith('LocatingHole')}
-    cu = unary_union([U(gb['copper'])] + [Polygon(d['outer'], d['holes']).buffer(0) for fp in gb['fps'] for pd in fp['pads'] for d in pd['poly']
-                                          if not fp['lib'].startswith('LocatingHole')])
-    crt = unary_union([Polygon(d['outer'], d['holes']).buffer(0) for fp in gb['fps'] for k in ('F', 'B') for d in fp['crt'].get(k, [])
-                       if not fp['lib'].startswith(('KEY_', 'STAB', 'LocatingHole'))])
-    rules = unary_union([Polygon(d['outer'], d['holes']).buffer(0) for z in gb['zones'] if z['name'] == 'ANTENNA' or z['name'].startswith('hole')
-                         for d in z['poly']])
-    r, rh = PIN_D / 2, PIN_HOLE / 2
-    region = (walls.buffer(-(r + PIN_M_BOT)).intersection(upper.buffer(-(rh + PIN_M_TOP))).intersection(top_plate.buffer(-(rh + PIN_M_TOP)))
-              .intersection(board.buffer(-(rh + PIN_EDGE))).difference(cu.buffer(rh + PIN_CU)).difference(crt.buffer(rh))
-              .difference(rules.buffer(rh + 0.3)).difference(unary_union([Point(x, y).buffer(PIN_SCREW) for x, y in holes.values()])))
-    x0, y0, x1, y1 = plate.bounds; cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
-    gx, gy = np.meshgrid(np.arange(x0, x1, 0.5), np.arange(y0, y1, 0.5)); gx, gy = gx.ravel(), gy.ravel()
-    ok = contains_xy(region, gx, gy)
-    cand = np.column_stack([gx[ok], gy[ok]])
-    env = os.environ.get('PINS_' + side.upper())
-    best = None
-    if 'LOC1' in locs and 'LOC2' not in locs and not env:   # review 23: one pin, the skirt does the rest
-        best = (0.0, locs['LOC1'], None)
-    elif {'LOC1', 'LOC2'} <= set(locs) and not env:      # the boards have the holes (review 23): use them
-        best = (math.dist(locs['LOC1'], locs['LOC2']), locs['LOC1'], locs['LOC2'])
-    elif env:
-        a, b = [tuple(map(float, s.split(','))) for s in env.split(';')]
-        best = (math.dist(a, b), a, b)
-    else:
-        A = cand[np.hypot(cand[:, 0] - cx, cand[:, 1] - cy) < CENTRE_R]
-        A = A[np.argsort(np.hypot(A[:, 0] - cx, A[:, 1] - cy))][::4]
-        B = cand[::2]
-        for a in A:
-            d = np.hypot(B[:, 0] - a[0], B[:, 1] - a[1])
-            for k in np.argsort(-d)[:400]:
-                b = B[k]; u = (b - a) / d[k]
-                if region.contains(LineString([b - u * SLOT_EXTRA / 2, b + u * SLOT_EXTRA / 2])):
-                    if best is None or d[k] > best[0] + 1.0:
-                        best = (float(d[k]), tuple(map(float, a)), tuple(map(float, b)))
-                    break
-    assert best, (side, 'no pin pair')
-    dist, pa, pb = best
-    pins = [p for p in (pa, pb) if p is not None]
-    if pb is None:                                      # a round pin only
-        pb, dist = pa, 1.0
-    u = ((pb[0] - pa[0]) / dist, (pb[1] - pa[1]) / dist) if pb != pa else (1.0, 0.0)
-    s0 = (pb[0] - u[0] * SLOT_EXTRA / 2, pb[1] - u[1] * SLOT_EXTRA / 2); s1 = (pb[0] + u[0] * SLOT_EXTRA / 2, pb[1] + u[1] * SLOT_EXTRA / 2)
-    pin_holes = unary_union([disc(*pa, PIN_HOLE_TOP)] + ([capsule(s0, s1, PIN_HOLE_TOP)] if len(pins) == 2 else []))
-    assert region.buffer(1e-6).contains(Point(pa)) or env, (side, 'round pin site invalid')
-    assert len(pins) == 1 or region.buffer(1e-6).contains(LineString([s0, s1])) or env, (side, 'slot pin site invalid')
-    SH = {'left': -20.0, 'right': 166.7375}[side]
-    kic = lambda p: [round(p[0] - SH, 3), round(20 - p[1], 3)]
-    locate[side] = {'round': [round(v, 3) for v in pa], 'slot': [round(v, 3) for v in pb] if len(pins) == 2 else None, 'slot_dir_deg': round(math.degrees(math.atan2(*u[::-1])), 2),
-                    'distance_mm': round(dist, 2), 'kicad': {'round': kic(pa), 'slot': kic(pb) if len(pins) == 2 else None, 'slot_angle_deg': round(math.degrees(math.atan2(*u[::-1])), 2)},
-                    'hole_d': PIN_HOLE, 'slot_len': PIN_HOLE + SLOT_EXTRA, 'pin_d': PIN_D, 'candidate_area_mm2': round(region.area, 1),
-                    'end_error_at_0.3pct_mm': round(0.003 * max(math.dist(pa, c) for c in plate.exterior.coords), 2)}
+    walls = unary_union([walls, blocks] + list(boss_need.values())).intersection(plate.difference(usb))
+    fill = walls.buffer(GAP_FILL / 2, 16, join_style=2).buffer(-GAP_FILL / 2, 16, join_style=2)   # close slots too narrow to print
+    walls = unary_union([walls, fill.difference(no_rib).intersection(plate.difference(usb))])
+    walls = unary_union([p for p in polys(walls) if p.area >= MIN_ISLAND]).simplify(SIMPLIFY, preserve_topology=True)
+    assert blocks.difference(walls.buffer(0.02)).area < 1e-3, (side, 'magnet blocks')
+    upper = opened(plate.difference(keep_a), PRINT_WEB)
+    upper = unary_union([upper, rim(Polygon(), Polygon())]).intersection(top_plate.buffer(1e-4))
+    upper = unary_union([p for p in polys(upper) if p.area >= MIN_ISLAND]).simplify(SIMPLIFY, preserve_topology=True)
+    upper = upper.intersection(top_plate.buffer(-1e-4)).buffer(0) if upper.difference(top_plate).area > 1e-6 else upper
+    lever_zone = unary_union([box(x - 6.5, FACE - RIM_W - 0.01, x + 6.5, FACE + 1) for x in up['x']] +   # see plates.py
+                             [box(SWX - 4.5, FACE - RIM_W - 0.01, SWX + 4.5, FACE + 1)])                # the lever: the cap's pocket
+    hard_rim = hard.difference(lever_zone)
+    body_rim = body.difference(lever_zone)
+    clash = walls.difference(unary_union(list(boss_need.values()))).intersection(body_rim).area   # the bosses keep PART_GAP from `hard`
+    assert clash < 1e-3, (side, 'walls hit a part', clash)
 
     # ---- 3D, case frame
     screws = unary_union([disc(x, y, SCREW_D) for x, y in holes.values()])
     cutouts = unary_union([Polygon(i) for p_ in polys(top_plate) for i in p_.interiors])   # switch and stabiliser cut-outs
     top_plate_p = unary_union([Polygon(p_.exterior) for p_ in polys(top_plate)]).difference(cutouts.buffer(CUT_ALLOW, join_style=2))
     # (first-layer squish at the cut-outs: the slicer's elephant-foot compensation)
-    top = slab(top_plate_p.difference(screws), Z_PLATE, Z_TOP) + slab(upper.difference(screws).difference(pin_holes), 0, Z_PLATE)
+    top = slab(top_plate_p.difference(screws), Z_PLATE, Z_TOP) + slab(upper.difference(screws), 0, Z_PLATE)
     labels = unary_union([text_poly(lab, x, LABEL_Y, LABEL_H) for x, lab in PL[side]['ports']])
     assert top_plate.buffer(-0.5).contains(labels), (side, 'port label off the solid top plate')
     top = top - slab(labels, Z_TOP - LABEL_D, Z_TOP + 0.01)
@@ -400,13 +389,11 @@ for side in ('left', 'right'):
              else floor_deep if zm < zs else walls if zm < zr else rim_top)
         g = g.difference(below if zm < zc else above_c)
         sl = slab(g, z0, z1); bot = sl if bot is None else bot + sl
-    for p in pins:
-        bot = bot + m3.Manifold.cylinder(PIN_TOP - 0.3 - zr + 0.01, r, r, SEG).translate((p[0], p[1], zr))   # from the relieved wall top
-        bot = bot + m3.Manifold.cylinder(0.3, r, r - 0.3, SEG).translate((p[0], p[1], PIN_TOP - 0.3))
-    for xf, yc in MAGNETS:                              # open to the bottom face, MAG_H + MAG_GLUE deep
-        mx0, my0, mx1, my1 = mag_pocket(xf, yc).bounds   # (x0.. are the plate's bounds, used by the previews)
-        bot = bot - m3.Manifold.cube((mx1 - mx0, my1 - my0, MAG_H + MAG_GLUE + 0.01)).translate((mx0, my0, Z_BOT - 0.01))
-    assert Z_BOT + MAG_H + MAG_GLUE <= zr - 1.0, 'magnet pocket: < 1.0 mm over it'
+    mag_z = Z_BOT + MAG_FLOOR                           # the slot's floor; open to the top of the walls (under the PCB)
+    for xf, yc in MAGNETS:
+        mx0, my0, mx1, my1 = mag_pocket(xf, yc).bounds
+        bot = bot - m3.Manifold.cube((mx1 - mx0, my1 - my0, zw + 0.01 - mag_z)).translate((mx0, my0, mag_z))
+    assert mag_z + MAG_H + MAG_GLUE <= zr, 'magnet slot: the magnet stands above the walls'
 
     # ---- USB-C: cradle (bottom part), corner ribs and relief (top part), the opening through both (review 23)
     gfp = G[side]['fps']
@@ -452,6 +439,28 @@ for side in ('left', 'right'):
     skirt = slab(skirt_plan, zw, 0.0)
     for h in holes_usb:
         skirt = skirt - h
+    # the lap (2026-12-13, the user: the outer wall aligns the parts, no pin): the skirt carries on LAP_H below the PCB's
+    # underside over a rebate in the bottom part's outer wall, whose inner part (under the PCB's edge) stands inside
+    # it, LAP_CLR clear.  Not at the USB-C ports (the cradles) or the power switch's window (the cap's knob).
+    cap_hw = CAP_W / 2 + CAP_TRAVEL + CAP_CLR + 1.0
+    lap_ex = unary_union([box(px - UHW - CRADLE_W - 1.0, Y_B - 1.0, px + UHW + CRADLE_W + 1.0, FACE + 1) for px in up['x']] +
+                         [box(SWX - cap_hw, SWY - 1.0, SWX + cap_hw, FACE + 1), lobes.buffer(1.0, join_style=2)] +
+                         [mag_pocket(xf, yc).buffer(0.5, join_style=2) for xf, yc in MAGNETS])   # nor over the magnet slots
+    lap_plan = unary_union([q for q in polys(skirt_plan.difference(lap_ex)) if q.area >= MIN_ISLAND])
+    zl = zw - LAP_H
+    lap_rep = {'h_mm': LAP_H, 'clr_mm': LAP_CLR, 'engaged_mm': round(zr - zl, 2), 'length_mm': 0.0}
+    if LAP_H > 0:
+        assert zr - zl >= 0.5, ('lap engages < 0.5 mm', zr - zl)
+        # the lap stands where the bottom part's rim stood (RIM_W from the face): clear of the part courtyards, as that was
+        assert lap_plan.intersection(body).area < 1e-3, (side, 'the lap hits a part under the PCB')
+        lap_rep['to_parts_mm'] = round(lap_plan.distance(body), 2)
+        skirt = skirt + slab(lap_plan, zl, zw + 0.01)
+        rebate = lap_plan.buffer(LAP_CLR, 16, join_style=2).intersection(plate)
+        gapring = lap_plan.buffer(PCB_CLR + 0.05, 16, join_style=2).intersection(plate).difference(pcb_out)
+        bot = bot - slab(rebate, zl, zw + 0.01) - slab(gapring, zr, zw + 0.01)
+        lap_rep['length_mm'] = round(sum(q.exterior.length for q in polys(lap_plan)) / 2, 1)   # ~ along the faces
+        lap_rep['share_of_perimeter'] = round(lap_rep['length_mm'] / plate.exterior.length, 2)
+        assert not lap_plan.intersects(unary_union([mag_pocket(xf, yc) for xf, yc in MAGNETS])), 'lap over a magnet slot'
     top = top + skirt
     for h in holes_usb:
         top = top - h
@@ -500,13 +509,15 @@ for side in ('left', 'right'):
            'top_genus': top.genus(), 'bottom_genus': bot.genus(),
            'upper_on_plate_mm2': round(upper.difference(top_plate).area, 4), 'walls_on_floor_mm2': round(walls.difference(bottom_plate).area, 4),
            'walls_area': round(walls.area, 1), 'upper_area': round(upper.area, 1),
-           'boss_wall_mm': boss_wall, 'magnets': {'size': [MAG_L, MAG_T, MAG_H], 'at': MAGNETS, 'pole_face_behind_split_mm': MAG_BACK, 'pocket_depth_mm': MAG_H + MAG_GLUE}, 'nut_rot_deg': nut_rot,
+           'boss_wall_mm': boss_wall, 'magnets': {'size': [MAG_L, MAG_T, MAG_H], 'at': MAGNETS, 'pole_face_behind_split_mm': MAG_BACK, 'slot_floor_mm': MAG_FLOOR, 'magnet_top_z': round(mag_z + MAG_H + MAG_GLUE, 2), 'lap_bottom_z': round(zl, 2)}, 'nut_rot_deg': nut_rot,
            'deep_on_floor_mm2': round(floor_deep.difference(floor_full).area, 4),
            'battery_height_mm': round(Z_PLATE - zb, 2), 'battery_floor_mm': BATT_FLOOR, 'module_floor_mm': FLOOR, 'module_pocket_mm2': round(modp.area, 1), 'module_clearance_worst_mm': round(mod_clr, 2),
            'module_clearance_nominal_mm': round(UNDER - 2.4 - SOLDER_T, 2), 'overall_mm': round(Z_TOP - Z_BOT, 2),
            'floor_deep_mm': FLOOR, 'floor_shallow_mm': round(zs - Z_BOT, 2),
            'screw': 'M2.5 x %d countersunk, tip %.1f' % (SCREW_L, Z_TOP - SCREW_L), 'fastener': FASTENER, 'usb': usb_rep,
-           'skirt': {'volume_mm3': round(skirt.volume(), 1), 'min_w_mm': skirt_w, 'clr': [PCB_CLR, PCB_CLR_USB]}, 'switch_cap': cap_rep}
+           'skirt': {'volume_mm3': round(skirt.volume(), 1), 'min_w_mm': skirt_w, 'clr': [PCB_CLR, PCB_CLR_USB]}, 'lap': lap_rep, 'switch_cap': cap_rep,
+           'grid': {'rib_w_mm': RIB_W, 'rib_clr_mm': RIB_CLR, 'rows': len(rows), 'cross_ribs_y': hy, 'rib_area_kept': rib_kept,
+                    'ribs_mm2': round(grid_ribs.area, 1)}}
     if FASTENER == 'nut':
         nut0 = Z_BOT + NUT_RECESS - NUT_T
         rep['nut_z'] = [round(nut0, 2), round(nut0 + NUT_T, 2)]
@@ -531,11 +542,11 @@ for side in ('left', 'right'):
         rep[nm + '_triangles'] = len(tri)
     report[side] = rep
     print(side, json.dumps(rep))
-    print(side, 'pins', json.dumps(locate[side]))
 
-    # ---- previews: the two parts' layers and the pin candidate map, 5 px/mm
+    # ---- previews: the two parts' layers, 5 px/mm
     from PIL import Image, ImageDraw
     S = 5.0
+    x0, y0, x1, y1 = plate.bounds
     W, H = int((x1 - x0) * S) + 20, int((y1 - y0) * S) + 20
     T = lambda pts: [((px - x0) * S + 10, (y1 - py) * S + 10) for px, py in pts]
 
@@ -549,18 +560,14 @@ for side in ('left', 'right'):
             out.paste(1, mask=one)
         return out
     for nm, layers in (('top', [(top_plate, (205, 215, 230)), (upper, (90, 120, 170))]),
-                       ('bottom', [(bottom_plate.difference(reset), (215, 225, 205)), (floor_deep, (170, 195, 150)), (walls, (90, 130, 70))]),
-                       ('pins', [(board, (225, 225, 225)), (cu.intersection(board), (215, 170, 120)), (region, (40, 170, 70))])):
+                       ('bottom', [(bottom_plate.difference(reset), (215, 225, 205)), (floor_deep, (170, 195, 150)), (walls, (90, 130, 70))])):
         im = Image.new('RGB', (W, H), 'white')
         for g, c in layers:                             # later layers drawn over earlier ones
             im.paste(c, mask=mask(g))
         dr = ImageDraw.Draw(im)
         for x, y in holes.values():
             dr.ellipse(T([(x - 1.55, y + 1.55), (x + 1.55, y - 1.55)]), outline=(200, 0, 0), width=2)
-        for p in polys(pin_holes):
-            dr.polygon(T(p.exterior.coords), outline=(220, 0, 160), width=3)
         im.save(os.path.join(OUT, 'preview-%s-%s.png' % (nm, side)))
 
-json.dump({'locate': locate, 'parts': report, 'params': {k: v for k, v in globals().items() if k.isupper() and isinstance(v, (int, float, str))}},
+json.dump({'parts': report, 'params': {k: v for k, v in globals().items() if k.isupper() and isinstance(v, (int, float, str))}},
           open(os.path.join(OUT, 'print.json'), 'w'), indent=1)
-json.dump(locate, open(os.path.join(OUT, 'locate.json'), 'w'), indent=1)

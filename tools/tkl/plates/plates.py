@@ -51,6 +51,8 @@ PCB_RECESS, USB_LOBE_Y, USB_LOBE_X = 1.0, 0.7, 7.0
 # wall, the top part's skirt in the PCB's layer, the upper spacer and the top plate).  r POCKET_R inner corners.
 POCKET_R = 1.0
 SW_PIN_M = 0.8                        # bottom part: room round a switch's pins and post (joint + 0.5)
+MODULE_M = 1.0                        # 2026-12-13 (the user: a misplaced part must not stop the case closing): the radio
+                                      # module's full-depth pocket this far round its body (was PART_M 0.3)
 SW_GRIP, CLIP_W, CLIP_D = 0.1, 6.0, 0.6  # upper spacer (top part): switch clearance, clip relief width / depth
 
 G = json.load(open(GEO)); F = json.load(open(FACTS))
@@ -230,16 +232,20 @@ for side in ('left', 'right'):
             if shapes:
                 above.append(unary_union(shapes).buffer(PART_M, join_style=2))
     # under the PCB a switch is only its pins and centre post (its courtyard is the housing, above the board)
-    below_p, hard_p = [], []
+    # body_p (2026-12-13): what stands below the PCB, for the bottom part's grid ribs (print_parts.py keeps RIB_CLR from
+    # it): part bodies, the switches' pins, pegs and posts with their joints, the stabilisers' housings.  Bare SMD pads
+    # (the switch footprint's spare pads, fiducials) stand < Z_RELIEF proud, so the ribs may pass under them.
+    below_p, hard_p, body_p = [], [], []
     for fp in fps:
         if fp['lib'].startswith('STAB'):
             rr = eco_rects(fp) + [Polygon(d['outer']) for d in fp.get('cuts', [])]
-            below_p.append(unary_union(rr).envelope.buffer(STAB_KEEP, join_style=2))
-        if fp['side'] != 'B':
+            below_p.append(unary_union(rr).envelope.buffer(STAB_KEEP, join_style=2)); body_p.append(below_p[-1])
+        if fp['side'] != 'B' or fp['lib'].startswith('Fiducial'):
             continue
         if fp['lib'].startswith('SW_Kailh_Choc'):
             pads = unary_union([P(d) for pd in fp['pads'] for d in pd['poly']])
             below_p.append(pads.buffer(SW_PIN_M, 16)); hard_p.append(pads.buffer(0.3, 16))   # + the solder joints
+            body_p.append(unary_union([P(d) for pd in fp['pads'] if pd['th'] for d in pd['poly']]).buffer(0.3, 16))
             continue
         shapes = [P(d) for d in fp['crt'].get('B', [])]
         pads = [P(d) for pd in fp['pads'] for d in pd['poly']]
@@ -248,15 +254,15 @@ for side in ('left', 'right'):
         if len(fp.get('fab', {}).get('B', [])) >= 3:
             shapes.append(MultiPoint(fp['fab']['B']).convex_hull)
         if shapes:
-            below_p.append(unary_union(shapes).buffer(PART_M, join_style=2)); hard_p.append(unary_union(shapes))
+            below_p.append(unary_union(shapes).buffer(PART_M, join_style=2)); hard_p.append(unary_union(shapes)); body_p.append(hard_p[-1])
     below_p += [pocket_p, lead, solder]
     mod = next(fp for fp in fps if fp['ref'] == 'U101')          # the radio module (review 26: ESP32-S3-MINI-1)
     mods = [P(d) for d in mod['crt'].get('B', [])] + [unary_union([P(d) for pd in mod['pads'] for d in pd['poly']]).convex_hull]
     if len(mod.get('fab', {}).get('B', [])) >= 3:
         mods.append(MultiPoint(mod['fab']['B']).convex_hull)
-    deep = [unary_union(mods).buffer(PART_M, join_style=2), pocket_p, lead, solder]   # full depth (a FLOOR under it)
+    deep = [unary_union(mods).buffer(MODULE_M, join_style=2), pocket_p, lead, solder]   # full depth (a FLOOR under it)
     res_print = {'keep_deep': dump(unary_union(deep)), 'battery_floor': dump(pocket_p.difference(lead).difference(solder)),   # rev10-12
-                 'module_pocket': dump(unary_union(mods).buffer(PART_M, join_style=2)), 'plate': dump(plate), 'sideops': dump(sideops_p), 'keep_below': dump(unary_union(below_p)),
+                 'module_pocket': dump(unary_union(mods).buffer(MODULE_M, join_style=2)), 'keep_body': dump(unary_union(body_p)), 'plate': dump(plate), 'sideops': dump(sideops_p), 'keep_below': dump(unary_union(below_p)),
                  'keep_parts': dump(unary_union(hard_p)), 'keep_above': dump(unary_union(above)),
                  'usb_ports': {'x': f['usb'], 'face_y': ytop, 'hw': USB_HW, 'r': USB_R, 'clr': USB_CLR, 'slot_hw': USB_SLOT_HW, 'slot_l': USB_SLOT_L}}
     # the PCB's outline: the plate outline PCB_RECESS inside (review 23, the user's request), with the USB-C receptacle
