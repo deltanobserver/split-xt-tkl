@@ -10,8 +10,10 @@ from shapely.geometry import Polygon, MultiPolygon
 
 XC = 205.7875                                   # the halves' mirror line (case frame; eco_fasteners_sym.py)
 S, M = 4.0, 12                                  # px per mm, margin px
-NEAR = {'H3': 3.0, 'H5': 3.0, 'H6': 3.0, 'H4': 15.0, 'H7': 80.0}   # allowed mirror miss, mm (H1 / H2: exact; H4 review 25:
+NEAR = {'H3': 3.0, 'H5': 3.0, 'H6': 3.0, 'H4': 15.0, 'H7': 80.0, 'H8': 1.0}   # allowed mirror miss, mm (H1 / H2: exact; H4 review 25:
                                                 # the right one clear of the Space stabiliser's flange; H7 none near)
+MIRROR = {'H8': 196.26}                         # a pair mirrored about another line: H8 about the halves' corners (the
+                                                # split faces' magnets bound it the same distance from each face)
 PL = json.load(open(sys.argv[1]))
 
 
@@ -43,10 +45,10 @@ for s in ('left', 'right'):
         cx, cy = px(x, y); r = 2.5 * S
         dr.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(30, 90, 200), outline='black')
         dr.text((cx + r + 3, cy - 6), '%s %s' % (s[0].upper(), h), fill='black')
-        mx = 2 * XC - x                                 # its mirror image: must land on the other half's hole
+        mx = 2 * MIRROR.get(h, XC) - x                                 # its mirror image: must land on the other half's hole
         other = PL['right' if s == 'left' else 'left']['holes']
         miss = ((mx - other[h][0]) ** 2 + (y - other[h][1]) ** 2) ** 0.5 if h in other else None
-        assert miss is None and h == 'H8' or miss is not None and miss <= NEAR.get(h, 0.05), (s, h, 'mirror miss', miss)
+        assert miss is not None and miss <= NEAR.get(h, 0.05), (s, h, 'mirror miss', miss)
         if miss is not None and miss > 0.05:            # draw where its mirror would be (hollow)
             mcx, mcy = px(mx, y)
             dr.ellipse([mcx - r, mcy - r, mcx + r, mcy + r], outline=(30, 90, 200), width=2)

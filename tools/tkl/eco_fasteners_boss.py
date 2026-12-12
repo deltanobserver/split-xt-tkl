@@ -19,10 +19,10 @@ re-routed after (reroute steps in the README).
   H6 bottom row                (112.0, -106.56)   (302.53, -106.58) 2.96 mm
   H7 beside the split          (153.4, -76.37) B  (229.61, -77.79) B   no mirror pair within 5 mm (either side's
                                                                        mirror site is 9-23 mm from a clear spot)
-  (top split corner, beside the USB-C: none.  The right half has no site within 23 mm (the bar's USB power path); the
-   left's only sites, (191.87, -22.36) and spots 9-10 mm from the mark, either take the upper split face's magnet at
-   y -19.5 (no other y fits a magnet on both halves) or sit on the bar's locked copper.  The magnets won: a left H8
-   was added and is removed again here.)
+  H8 below the top split       (190.3, -21.6)     (202.22, -20.8)   mirror images in x about the halves' corners
+     corner                                                          (x 196.26), 0.8 mm apart in y; 23.5 mm from
+                                                                     each corner (the user: the case lifts there;
+                                                                     within 30 mm).  eco_h8_site.py clears it first
 
 Board: H3 / H5 move, H6..H8 are added (copies of H1's footprint, paths to new schematic symbols); every H* keeps a
 'hole X Y' copper keep-out of r 2.75 (stale ones deleted); tracks and vias reaching into a keep-out are deleted and
@@ -45,13 +45,13 @@ FACTS, PCB, SCH, SIDE = sys.argv[1:5]
 SHIFT = {'left': -20.0, 'right': 166.7375}[SIDE]
 K = lambda x, y: (round(x - SHIFT, 4), round(20 - y, 4))            # case -> KiCad
 C = lambda kx, ky: (round(kx + SHIFT, 4), round(20 - ky, 4))         # KiCad -> case
-SITES = {'left': {'H3': (20.05, -96.83), 'H5': (63.99, -68.21), 'H6': (112.0, -106.56), 'H7': (153.4, -76.37)},
-         'right': {'H3': (392.48, -95.98), 'H5': (347.63, -71.11), 'H6': (302.53, -106.58), 'H7': (229.61, -77.79)}}[SIDE]
+SITES = {'left': {'H3': (20.05, -96.83), 'H5': (63.99, -68.21), 'H6': (112.0, -106.56), 'H7': (153.4, -76.37), 'H8': (190.3, -21.6)},
+         'right': {'H3': (392.48, -95.98), 'H5': (347.63, -71.11), 'H6': (302.53, -106.58), 'H7': (229.61, -77.79), 'H8': (202.22, -20.8)}}[SIDE]
 KEEP_R = 2.75
 NS = uuid.UUID('6f1c2b0e-5d1a-4e57-9a43-0b1e5c2d7a90')
 U = lambda tag: str(uuid.uuid5(NS, '%s %s' % (SIDE, tag)))
 
-DROP = ['H8'] if SIDE == 'left' else []          # removed again (see above)
+DROP = []                                        # (a ref to remove again)
 # ---- schematic: H6.. symbols (copies of H5's symbol and its GND symbol, 10.16 mm apart in the row)
 sch = open(SCH).read()
 proj = os.path.basename(PCB).replace('.kicad_pcb', '')
