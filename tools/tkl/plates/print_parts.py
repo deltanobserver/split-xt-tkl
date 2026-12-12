@@ -22,10 +22,10 @@ across the half between the rows, and between neighbouring keys in each row wher
 (the rows are staggered, so these don't line up from row to row).  A rib keeps RIB_CLR from every part body (plates.py
 keep_body) and is cut where it can't.  The outer wall, the screw bosses and the magnet blocks complete it.
 
-Fastening (2026-12-13, the user's request: no screw heads on top): M2.5 countersunk screws from the bottom face up
-through the bottom part and the PCB's plated mounting holes into heat-set inserts melted into the top part from the
-inside (FASTENER=top_insert, the default; FDM only).  The insert's upper TI_L - its grip sits in a blind hole under a
-TI_SKIN skin of top plate, the rest hangs through the PCB's 4.2 mm hole (and locates the board).  The older layouts,
+Fastening (2026-12-13, the user's request: no screw heads on top): M2 countersunk screws from the bottom face up
+through the bottom part into heat-set inserts in the top part (FASTENER=top_insert, the default; FDM only).  Each insert
+sits in a boss of the top part that reaches down through the PCB's plated 4.2 mm mounting hole (and locates the board),
+under a TI_SKIN skin of top plate (the user: >= 0.5 mm, 1 mm wanted).  The older layouts,
 screws from the top into hex nuts in the bottom part (FASTENER=nut) or into inserts in its top face (FASTENER=insert),
 are kept.
 Location (2026-12-13, the user's request: the locating pin was too fine to print true; it is gone): the top part's
@@ -73,18 +73,23 @@ NUT_AF_RECESS, NUT_RECESS = 5.15, 2.3   # press fit in PETG (tune on the test pi
 INSERT_HOLE, INSERT_DEPTH = 3.2, 3.2    # heat-set insert M2.5 x 3.0 (OD 3.5): pilot hole and depth from the top face
 BOSS_WALL = 0.6                         # material round a recess / insert hole
 MIN_BOSS_WALL, PART_GAP = 0.4, 0.2      # where a part is nearer: the wall left, and the gap to the part
-SCREW_L = {'nut': 7, 'insert': 6, 'top_insert': 6}[FASTENER]   # M2.5 countersunk (ISO 10642): x 7 into the nut, x 6 into an insert
-# FASTENER=top_insert (2026-12-13): the insert is a generic knurled brass M2.5 x 3 x 3.5 (L 3.0, OD 3.5); it has to pass
-# the PCB's plated 4.2 mm mounting holes (MountingHole_M2.5_SMTSO, JLC +-0.08), so OD <= ~3.8: CNC Kitchen's M2.5 x 4
-# (OD ~4.0) and ruthex's M2.5 x 5.7 (OD 4.6) don't fit.  Melted in from the inside (the top part face down), its top
-# TI_GAP under the hole's end (room for the plastic it pushes ahead), TI_SKIN of top plate over that.
-TI_OD = float(os.environ.get('TI_OD', 3.5))
+SCREW_L = {'nut': 7, 'insert': 6, 'top_insert': 5}[FASTENER]   # countersunk: M2.5 x 7 into the nut, x 6 into an insert; M2 x 5 (top_insert)
+# FASTENER=top_insert (2026-12-13, the user: the insert goes through the PCB, so thicken the top skin and use a smaller
+# fastener): a boss TI_BOSS_D across hangs from the top part through the PCB's plated mounting hole (MountingHole_M2.5_SMTSO,
+# 4.2 mm, JLC +-0.08) to TI_LEAD under the insert, and the insert, a generic knurled brass M2 x 3 x 3.2 (L 3.0, OD 3.2),
+# sits in it, melted in from the boss's end; its top TI_GAP under the hole's end, TI_SKIN of top plate over that.  The
+# boss's wall is thin (0.35 mm at the knurl), but the PCB's hole (0.11 a side at its smallest) and the bottom part's
+# pocket (0.2) stand round it.  M2.5 inserts don't leave a boss wall in a 4.2 hole.
+TI_OD = float(os.environ.get('TI_OD', 3.2))
 TI_L = float(os.environ.get('TI_L', 3.0))
-TI_HOLE = float(os.environ.get('TI_HOLE', 3.2))    # melt-in hole (tune on a test piece: the knurl's OD less 0.3)
-TI_SKIN, TI_GAP = 0.6, 0.2              # top plate over the hole (3 layers: the top face stays closed); hole past the insert
+TI_HOLE = float(os.environ.get('TI_HOLE', 3.0))    # melt-in hole (tune on a test piece)
+TI_SKIN, TI_GAP = 1.0, 0.2              # top plate over the hole (the user: >= 0.5, 1 wanted); hole past the insert
+TI_LEAD = 0.4                           # the boss below the insert (lead-in for the iron)
 TI_WALL = 0.8                           # top part's material round the hole (upper spacer and plate)
 PCB_HOLE = 4.2 - 0.08                   # the board's mounting holes at their smallest
-TI_RECESS = 0.3                         # the bottom part clears the insert's lower end: a TI_OD + 0.5 recess this deep
+TI_BOSS_D = float(os.environ.get('TI_BOSS_D', 3.9))  # 0.11 a side in the smallest hole
+TI_SCREW, TI_SCREW_D, TI_CSK_D = 2.0, 2.4, 4.0       # M2: clearance in the bottom part; DIN 7991 M2 head 4.0 (k 1.2)
+TI_POCKET_CLR = 0.2                     # the bottom part's pocket round the boss, a side and under its end (+ the board's 0.16)
 CUT_ALLOW = float(os.environ.get('CUT_ALLOW', 0.05))   # rev10-2: the plate's cut-outs this much larger each side in the
                                         # print (14.0 -> 14.10; the housing is 13.95 +/- 0.05 and printed holes come out
                                         # small: tune on the two-key test piece, e.g. 0.025 for resin)
@@ -341,9 +346,10 @@ for side in ('left', 'right'):
     # (opened a hair under PRINT_WEB: the band is RIM_W = PRINT_WEB wide, and a full opening erases it).  In the open
     # zones it is the riser that closes the front face under the skirt, round the USB-C shells and the switch's window
     walls = unary_union([grid_ribs, opened(rim_b, PRINT_WEB - 0.1)])
-    boss_r = (NUT_AF_RECESS / math.sqrt(3) if FASTENER == 'nut' else CSK_D / 2 if FASTENER == 'top_insert' else INSERT_HOLE / 2) + BOSS_WALL
+    ti_pocket_d = TI_BOSS_D + 2 * TI_POCKET_CLR
+    boss_r = (NUT_AF_RECESS / math.sqrt(3) if FASTENER == 'nut' else max(TI_CSK_D, ti_pocket_d) / 2 if FASTENER == 'top_insert' else INSERT_HOLE / 2) + BOSS_WALL
     fast_shape = lambda h, x, y: (hexagon(x, y, NUT_AF_RECESS, nut_rot[h]) if FASTENER == 'nut' else
-                                  disc(x, y, CSK_D) if FASTENER == 'top_insert' else disc(x, y, INSERT_HOLE))   # the widest recess
+                                  disc(x, y, max(TI_CSK_D, ti_pocket_d)) if FASTENER == 'top_insert' else disc(x, y, INSERT_HOLE))   # the widest recess
     boss_need, boss_wall, nut_rot, nut_edge = {}, {}, {}, {}
     for h, (x, y) in holes.items():
         # design review 2: each nut recess turned 0 or 30 deg, whichever leaves more wall to the parts and the faces
@@ -430,11 +436,19 @@ for side in ('left', 'right'):
     top = top - slab(labels, Z_TOP - LABEL_D, Z_TOP + 0.01)
     if FASTENER == 'top_insert':
         ti_top = Z_TOP - TI_SKIN - TI_GAP; ti_bot = ti_top - TI_L      # the insert, installed
-        assert TI_OD + 2 * 0.15 <= PCB_HOLE, ('insert too wide for the PCB hole', TI_OD)
+        ti_end = ti_bot - TI_LEAD                       # the boss's end
+        assert TI_SKIN >= 0.5, 'the user: at least 0.5 mm of top over the insert'
+        assert TI_BOSS_D + 2 * 0.1 <= PCB_HOLE + 1e-9, ('boss too wide for the PCB hole', TI_BOSS_D)
+        assert (TI_BOSS_D - TI_OD) / 2 >= 0.3, ('boss wall at the knurl', (TI_BOSS_D - TI_OD) / 2)
+        ti_wall = {}
+        void_u = plate.difference(upper); void_p = plate.difference(top_plate_p)
         for h, (x, y) in holes.items():
+            # PETG round the insert's hole above the PCB: to the nearest opening in the upper spacer / the plate
+            ti_wall[h] = [round(Point(x, y).distance(void_u) - TI_HOLE / 2, 2), round(Point(x, y).distance(void_p) - TI_HOLE / 2, 2)]
             ring = disc(x, y, TI_HOLE + 2 * TI_WALL)
             assert ring.difference(upper).area < 1e-3 and ring.difference(top_plate_p).area < 1e-3, (side, h, 'no wall round the insert')
-            top = top - m3.Manifold.cylinder(Z_TOP - TI_SKIN + 0.01, TI_HOLE / 2, TI_HOLE / 2, SEG).translate((x, y, -0.01))
+            top = top + m3.Manifold.cylinder(0.01 - ti_end, TI_BOSS_D / 2, TI_BOSS_D / 2, SEG).translate((x, y, ti_end))
+            top = top - m3.Manifold.cylinder(Z_TOP - TI_SKIN - ti_end + 0.01, TI_HOLE / 2, TI_HOLE / 2, SEG).translate((x, y, ti_end - 0.01))
     else:
         hcsk = (CSK_D - SCREW_D) / 2                    # 90 deg: depth = radius difference
         for x, y in holes.values():
@@ -445,7 +459,7 @@ for side in ('left', 'right'):
     batt_floor = U(pp['battery_floor'])
     assert zs <= -PCB_T - TALLEST_OTHER - 0.3 and zs > zf
     deep = U(pp['keep_deep']).difference(unary_union(list(boss_need.values())))
-    sb = unary_union([disc(x, y, SCREW_D_BOT) for x, y in holes.values()])
+    sb = unary_union([disc(x, y, TI_SCREW_D if FASTENER == 'top_insert' else SCREW_D_BOT) for x, y in holes.values()])
     reset = pinholes
     if FASTENER == 'nut':
         cut = unary_union([hexagon(x, y, NUT_AF_RECESS, nut_rot[h]) for h, (x, y) in holes.items()]); zc = ZB + NUT_RECESS
@@ -477,24 +491,28 @@ for side in ('left', 'right'):
         sl = slab(g, z0, z1); bot = sl if bot is None else bot + sl
     fast_vis = None                                     # the screws and inserts, as assembled (case frame; SolidCraft)
     if FASTENER == 'top_insert':
-        hb = (CSK_D - SCREW_D_BOT) / 2                  # countersink in the bottom face, 90 deg
+        hb = (TI_CSK_D - TI_SCREW_D) / 2                # countersink in the bottom face, 90 deg
         tip = ZB + SCREW_L
+        pocket_z0 = ti_end - 0.16 - TI_POCKET_CLR       # under the boss's end on a thick board (the bottom part 0.16 lower)
+        r_s = TI_SCREW / 2
         for x, y in holes.values():
-            bot = bot - m3.Manifold.cylinder(hb + 0.01, CSK_D / 2 + 0.01, SCREW_D_BOT / 2, SEG).translate((x, y, ZB - 0.01))
-            bot = bot - m3.Manifold.cylinder(TI_RECESS + 0.01, (TI_OD + 0.5) / 2, (TI_OD + 0.5) / 2, SEG).translate((x, y, zw - TI_RECESS))
-            screw = (m3.Manifold.cylinder(CSK_D / 2 - 2.5 / 2, CSK_D / 2, 2.5 / 2, SEG).translate((x, y, ZB)) +
-                     m3.Manifold.cylinder(tip - ZB - (CSK_D / 2 - 2.5 / 2), 2.5 / 2, 2.5 / 2, SEG).translate((x, y, ZB + CSK_D / 2 - 2.5 / 2)))
+            bot = bot - m3.Manifold.cylinder(hb + 0.01, TI_CSK_D / 2 + 0.01, TI_SCREW_D / 2, SEG).translate((x, y, ZB - 0.01))
+            bot = bot - m3.Manifold.cylinder(zw + 0.01 - pocket_z0, ti_pocket_d / 2, ti_pocket_d / 2, SEG).translate((x, y, pocket_z0))
+            screw = (m3.Manifold.cylinder(TI_CSK_D / 2 - r_s, TI_CSK_D / 2, r_s, SEG).translate((x, y, ZB)) +
+                     m3.Manifold.cylinder(tip - ZB - (TI_CSK_D / 2 - r_s), r_s, r_s, SEG).translate((x, y, ZB + TI_CSK_D / 2 - r_s)))
             insert = m3.Manifold.cylinder(TI_L, TI_OD / 2, TI_OD / 2, SEG).translate((x, y, ti_bot)) - \
-                m3.Manifold.cylinder(TI_L + 0.02, 2.5 / 2, 2.5 / 2, SEG).translate((x, y, ti_bot - 0.01))
+                m3.Manifold.cylinder(TI_L + 0.02, r_s, r_s, SEG).translate((x, y, ti_bot - 0.01))
             fast_vis = (fast_vis + screw + insert) if fast_vis is not None else screw + insert
         # a 1.44 / 1.76 board moves the bottom part (and the screw) 0.16 up / down
-        assert tip + 0.16 <= Z_TOP - TI_SKIN - 0.3, ('screw tip too near the top skin', tip)
-        assert tip - 0.16 >= ti_top - 1.0, ('screw too short', tip)
-        assert ti_bot - 0.16 >= zw - TI_RECESS + 0.05, ('insert on the bottom part', ti_bot)
-        ti_rep = {'insert': 'M2.5 x %.1f, OD %.1f' % (TI_L, TI_OD), 'hole': [TI_HOLE, round(Z_TOP - TI_SKIN, 2)], 'skin_mm': TI_SKIN,
-                  'insert_z': [round(ti_bot, 2), round(ti_top, 2)], 'grip_in_top_part_mm': round(ti_top - max(ti_bot, 0.0), 2),
-                  'through_pcb_hole_radial_clr_mm': round((PCB_HOLE - TI_OD) / 2, 3), 'screw_tip_z': round(tip, 2),
-                  'bottom_csk': [CSK_D, round(hb, 2)]}
+        assert tip + 0.16 <= ti_top, ('screw tip past the insert', tip)
+        assert min(tip - 0.16, ti_top) - ti_bot >= 0.8 * TI_SCREW, ('thread engaged < 0.8 d', tip)   # 4.6 turns of M2 in brass
+        assert pocket_z0 - ZB >= hb + 0.8, ('too little bottom part under the boss pocket', pocket_z0)
+        ti_rep = {'insert': 'M%g x %.1f, OD %.1f' % (TI_SCREW, TI_L, TI_OD), 'hole': [TI_HOLE, round(Z_TOP - TI_SKIN, 2)],
+                  'skin_mm': TI_SKIN, 'top_face_to_insert_mm': round(Z_TOP - ti_top, 2),
+                  'insert_z': [round(ti_bot, 2), round(ti_top, 2)], 'boss': {'d': TI_BOSS_D, 'end_z': round(ti_end, 2),
+                  'wall_at_knurl_mm': round((TI_BOSS_D - TI_OD) / 2, 2), 'pcb_hole_radial_clr_min_mm': round((PCB_HOLE - TI_BOSS_D) / 2, 3)},
+                  'bottom_pocket': [round(ti_pocket_d, 2), round(pocket_z0, 2)], 'wall_above_pcb_mm_spacer_plate': ti_wall, 'screw_tip_z': round(tip, 2),
+                  'bottom_csk': [TI_CSK_D, round(hb, 2)]}
     mag_z = ZB + MAG_FLOOR                              # the slot's floor; open to the top of the walls (under the PCB)
     for xf, yc in MAGNETS:                              # and towards the wall
         mx0, my0, mx1, my1 = mag_pocket(xf, yc).bounds
@@ -598,7 +616,7 @@ for side in ('left', 'right'):
            'battery_height_mm': round(Z_PLATE - zb, 2), 'battery_floor_mm': BATT_FLOOR, 'module_floor_mm': FLOOR, 'module_pocket_mm2': round(modp.area, 1), 'module_clearance_worst_mm': round(mod_clr, 2),
            'module_clearance_nominal_mm': round(zw - zf - 2.4 - SOLDER_T, 2), 'overall_mm': round(Z_TOP - Z_BOT, 2),
            'floor_deep_mm': FLOOR, 'floor_shallow_mm': round(zs - ZB, 2),
-           'screw': 'M2.5 x %d countersunk, tip %.1f' % (SCREW_L, (ZB + SCREW_L) if FASTENER == 'top_insert' else Z_TOP - SCREW_L), 'fastener': FASTENER, 'usb': usb_rep,
+           'screw': ('M2 x %d countersunk from below, tip %.1f' % (SCREW_L, ZB + SCREW_L)) if FASTENER == 'top_insert' else 'M2.5 x %d countersunk, tip %.1f' % (SCREW_L, Z_TOP - SCREW_L), 'fastener': FASTENER, 'usb': usb_rep,
            'skirt': {'volume_mm3': round(skirt.volume(), 1), 'min_w_mm': skirt_w, 'clr': [PCB_CLR, PCB_CLR_USB]}, 'wall': wall_rep, 'stab_wire_cover': stab_rep, 'switch_cap': cap_rep,
            'pcb_support_mm2': round(walls_pcb.area, 1),
            'grid': {'rib_w_mm': RIB_W, 'rib_clr_mm': RIB_CLR, 'rows': len(rows), 'cross_ribs_y': hy, 'rib_area_kept': rib_kept,
@@ -608,7 +626,7 @@ for side in ('left', 'right'):
         rep['nut_z'] = [round(nut0, 2), round(nut0 + NUT_T, 2)]
         rep['thread_engaged_mm'] = round(min(nut0 + NUT_T, -PCB_T) - max(Z_TOP - SCREW_L, nut0), 2)
     elif FASTENER == 'top_insert':
-        rep['thread_engaged_mm'] = round(min(tip, ti_top) - ti_bot, 2)
+        rep['thread_engaged_mm'] = [round(min(tip + d, ti_top) - ti_bot, 2) for d in (-0.16, 0.0, 0.16)]   # thick / nominal / thin board
         rep['top_insert'] = ti_rep
     else:
         rep['thread_engaged_mm'] = round(zw - max(Z_TOP - SCREW_L, zc), 2)
