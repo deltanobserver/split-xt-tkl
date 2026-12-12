@@ -1,5 +1,7 @@
-"""The joined top plates with the ten screw holes and the line they mirror about (rev10-13: was a one-off image;
-review 25: H4 is not mirrored).
+"""The joined top plates with the fixings and the line they mirror about (rev10-13: was a one-off image;
+review 25: H4 is not mirrored; 2026-12-13 interior fixings (eco_fasteners_boss.py): H3 / H5 / H6 mirror within 3 mm,
+H7 beside the split is not mirrored).  Hollow circles: each hole's mirror image where it misses the other half's hole
+by more than 0.05 mm (its miss in mm beside it).
 
 python preview_fasteners.py PLATES.json OUT.png        (shapely + Pillow, .work/venv-geo)"""
 import sys, json
@@ -8,8 +10,8 @@ from shapely.geometry import Polygon, MultiPolygon
 
 XC = 205.7875                                   # the halves' mirror line (case frame; eco_fasteners_sym.py)
 S, M = 4.0, 12                                  # px per mm, margin px
-UNMIRRORED = {'H4'}                             # review 25: the right H4 left the pattern (clear of the Space stabiliser's
-                                                # flange; eco_fasteners_sym.py); the hollow circles mark the mirror sites
+NEAR = {'H3': 3.0, 'H5': 3.0, 'H6': 3.0, 'H4': 15.0, 'H7': 80.0}   # allowed mirror miss, mm (H1 / H2: exact; H4 review 25:
+                                                # the right one clear of the Space stabiliser's flange; H7 none near)
 PL = json.load(open(sys.argv[1]))
 
 
@@ -42,9 +44,12 @@ for s in ('left', 'right'):
         dr.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(30, 90, 200), outline='black')
         dr.text((cx + r + 3, cy - 6), '%s %s' % (s[0].upper(), h), fill='black')
         mx = 2 * XC - x                                 # its mirror image: must land on the other half's hole
-        mirrored = any(abs(mx - x2) < 0.05 and abs(y - y2) < 0.05 for x2, y2 in PL['right' if s == 'left' else 'left']['holes'].values())
-        assert mirrored or h in UNMIRRORED, (s, h, 'not mirrored')
-        if not mirrored:                                # draw where its mirror would be (hollow)
+        other = PL['right' if s == 'left' else 'left']['holes']
+        miss = ((mx - other[h][0]) ** 2 + (y - other[h][1]) ** 2) ** 0.5 if h in other else None
+        assert miss is None and h == 'H8' or miss is not None and miss <= NEAR.get(h, 0.05), (s, h, 'mirror miss', miss)
+        if miss is not None and miss > 0.05:            # draw where its mirror would be (hollow)
             mcx, mcy = px(mx, y)
             dr.ellipse([mcx - r, mcy - r, mcx + r, mcy + r], outline=(30, 90, 200), width=2)
+            if s == 'left':
+                dr.text((mcx + r + 3, mcy + 4), '%.1f' % miss, fill=(30, 90, 200))
 im.save(sys.argv[2]); print('preview_fasteners', W, H)

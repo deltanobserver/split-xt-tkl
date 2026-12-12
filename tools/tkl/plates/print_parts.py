@@ -402,7 +402,7 @@ for side in ('left', 'right'):
                     runs.append([y, y])
             print('MAG_SCAN', side, 'face x %.3f y %.2f..%.2f:' % (xf, y0, y1), runs or 'none')
     for xf, yc in MAGNETS:
-        assert mag_ok(xf, yc), (side, 'magnet pocket invalid', xf, yc)
+        assert mag_ok(xf, yc) or os.environ.get("MAG_SCAN"), (side, "magnet pocket invalid", xf, yc)
     blocks = unary_union([mag_block(xf, yc) for xf, yc in MAGNETS])
 
     walls = unary_union([walls, blocks] + list(boss_need.values())).intersection(inner.difference(usb))

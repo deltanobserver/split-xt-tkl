@@ -1,7 +1,7 @@
 # Case and full assembly (split-xt-tkl)
 
 **The case is printed:** two parts per half, 7.4 mm overall, the PCB recessed inside the top part's skirt, the top
-part's outer wall running the full height with the bottom part set inside it ("waterfall", 13 Dec 2026), five M2
+part's outer wall running the full height with the bottom part set inside it ("waterfall", 13 Dec 2026), seven M2
 screws per half from underneath into heat-set inserts in the top part, so the top face shows no screws. Review 23 reworked the PCB for it: the board's edge sits 1.0 mm inside the case's faces
 (0.7 mm along the USB-C ports), the USB-C receptacles' faces are flush with the outer face, and the battery pocket's
 outer wall is 2.0 mm.
@@ -168,7 +168,7 @@ ordered or printed: print the test pieces first (below).
     switches are held by the stack and their solder. Hold the top part, the switches and the PCB together while
     soldering (a few switches at the corners first).
 - **Fixings (13 Dec 2026, your requests: nothing showing on top; a thicker top over the insert and a smaller
-  fastener):** 5 per half, **M2 × 5 countersunk hex socket screws from the bottom face** up into **M2 × 3 heat-set
+  fastener):** 7 per half, **M2 × 5 countersunk hex socket screws from the bottom face** up into **M2 × 3 heat-set
   inserts (OD 3.2)** in the top part (`FASTENER=top_insert`, the default; FDM only).
   - **Boss through the PCB:** each insert sits in a **Ø3.9 mm boss** that hangs from the top part down through the PCB's
     plated 4.2 mm mounting hole (0.11 mm a side at the hole's smallest, JLC ±0.08) to z −2.4, 0.8 mm under the board;
@@ -178,12 +178,15 @@ ordered or printed: print the test pieces first (below).
     the insert's top is 0.2 mm short of the hole's end (room for displaced plastic), 1.2 mm under the top face. The insert
     runs z −2.0 .. 1.0: **all 3 mm of it is in plastic**.
   - **PETG round the insert:** above the PCB the top part is one solid piece round it (the upper spacer and the plate,
-    no ribs): from the Ø3.0 hole to the nearest opening is 1.6–3.3 mm in the spacer layer (right H4: 0.97, by the space
-    bar's stabiliser) and 3.4–12 mm in the plate (`print.json` `top_insert` `wall_above_pcb_mm_spacer_plate`). Through
+    no ribs): from the Ø3.0 hole to the nearest opening is 0.92–3.5 mm in the spacer layer (the interior holes H3, H6, H7
+    sit between switches: 0.92–1.9; right H4 0.97, by the space bar's stabiliser) and 0.97–12 mm in the plate (`print.json` `top_insert` `wall_above_pcb_mm_spacer_plate`). Through
     and under the PCB (z 0 .. −2.4, the insert's lower 2 mm) the boss's wall is **0.45 mm (0.35 at the knurl's
     teeth)**, but the PCB's plated hole and the bottom part's pocket stand round it, so it can't split open far.
   - **Thread:** 2.0 mm engaged (1.84–2.16 over the board's 1.44–1.76 mm: the bottom part rides on its underside), the
-    screw tip 1.0 mm under the insert's top.
+    screw tip 1.0 mm under the insert's top. **Length: 5 mm**, a stock size (no cutting). With the head flush the tip
+    ends L − 5 mm above the PCB's top face: 4 mm grips only ~1 mm of thread; 6 mm reaches the insert's top, 0.2 mm
+    short of the hole's end before the board and screw tolerances (it can lift the 1.0 mm skin); 8 mm comes out
+    through the top face.
   - **Heads:** a Ø4.0 90° countersink 0.8 mm deep in the bottom part's face (DIN 7991 M2: head Ø4.0, k 1.2).
   - **Inserts:** generic knurled brass "M2 × 3 × 3.2" (L 3.0, OD 3.2) in a Ø3.0 hole (`TI_OD`, `TI_L`, `TI_HOLE`,
     `TI_BOSS_D`; tune the hole on a test piece). The boss must pass the PCB's hole after the insert is in: melt it in
@@ -191,20 +194,26 @@ ordered or printed: print the test pieces first (below).
     over the bosses (or melt the inserts in with the PCB already in place, which holds the bosses to size).
   - The old layouts are kept: `FASTENER=nut` (M2.5 from the top into nuts in the bottom part) and `FASTENER=insert`
     (M2.5 from the top into inserts in the bottom part).
-  - **Pattern:** every hole but H4 has a mirror partner about the keyboard's centre line, with the same name on both halves:
-    H1 top outer corner and H2 at the battery pocket's inner end, on one line in the top strip; H5 and H3 in the 0.25u
-    gap beside the outer key block; H4 at the bottom split corner, under the space bar (the right one 7.05 mm nearer
-    the split than its mirror site, clear of the Space stabiliser's flange: review 25)
-    (`print/preview-fasteners.png`; positions in `../kicad/split-tkl/README.md`, Mounting holes).
+  - **Pattern (13 Dec 2026, your request: interior fixings for stiffness, at the places you marked; the 0.25u-gap
+    pair removed; symmetric within 5 mm where the boards allow):** the same names on both halves. H1 top outer corner
+    and H2 at the battery pocket's inner end, on one line in the top strip (exact mirrors); H3 low in the outer key
+    block, H5 in the 0.25u gap's row band beside it, H6 in the bottom row: mirror partners within 1.3, 2.9 and 3.0 mm;
+    H7 in the middle of the main block near the split, not mirrored (no pair of sites within 5 mm of mirror exists
+    there); H4 at the bottom split corner, under the space bar (the right one 7.05 mm nearer the split than its mirror
+    site, clear of the Space stabiliser's flange: review 25). With the screws now under the case, the pattern only
+    shows on the bottom face, so near-mirrors cost nothing visible. The screws tie the top and bottom parts together
+    across the key area, not only at its edge (`print/preview-fasteners.png`; positions in
+    `../kicad/split-tkl/README.md`, Mounting holes).
   - **Offset from the case face:** at least 3.9 mm for the hole centre (the PCB pad 0.5 mm to the board's edge); the
     corner holes H1 sit at 5.3 mm; H4 (y −116.0, by the space bars) at 4.05 mm: its countersink keeps 0.7 mm of the
     bottom part's own wall (1.05 mm round the boss pocket), with the top part's wall outside that.
   - The bottom part's hole is Ø2.4 (0.2 mm radial), so a small print-scale mismatch between the two parts doesn't
     bind the screw.
   - **Top inner corners:** the point of each half's outline furthest from a screw is the top corner by the split, by the
-    USB-C ports (94 mm left, 113 mm right). Neither half takes a screw there (the right bar's USB power path leaves no
-    site even for M2 without re-routing it), so that corner is held by the waterfall wall round the bottom part and the screws ~70 mm
-    away. The module doesn't bear on the floor (0.39–0.7 mm clear, review 26), but the USB-C plugs load it: an
+    USB-C ports (87 mm left, 84.5 mm right; 94 / 113 before the interior fixings). Neither half takes a screw there:
+    the right bar's USB power path leaves no site within 23 mm; the left's one site took the upper split face's
+    magnet at y −19.5 (no other height fits a magnet on both halves) or sat on the bar's locked copper, and the
+    magnets won. So that corner is held by the waterfall wall round the bottom part. The module doesn't bear on the floor (0.39–0.7 mm clear, review 26), but the USB-C plugs load it: an
     angled unplug or a cable tug lifts the top part and PCB off the rim there (rev10-12). So a strip of thin double-sided
     tape on the rim in that corner is part of the build (assembly step 4); flatten a warped bottom part first. Next board
     spin: reserve an M2 site by the LINK port when the bar's power path is re-routed.
@@ -250,7 +259,7 @@ ordered or printed: print the test pieces first (below).
 | `split-tkl-print-switch-cap.stl`, `split-tkl-case-switch-cap-{left,right}.stl` | The power-switch cap: print orientation (knob up), and as assembled |
 | `print.json` | Volumes, checks, parameters |
 | `preview-{top,bottom}-*.png` | The layers of each part |
-| `preview-fasteners.png` | The joined top plates with the ten screw holes and the centre line they mirror about (`tools/tkl/plates/preview_fasteners.py`, which checks the mirroring; H4's mirror sites are drawn hollow) |
+| `preview-fasteners.png` | The joined top plates with the 14 fixings and the centre line they mirror about (`tools/tkl/plates/preview_fasteners.py`, which checks each pair's mirror miss: H1 / H2 exact, H3 / H5 / H6 ≤ 3 mm; misses drawn hollow with the distance) |
 | `shots/*.png` | Review renders from before design reviews 2–3 (skirt clearance, nut turn, labels not shown) (`solidcraft-cli snapshot`): overview, underside, the bar, each part drawn solid, the battery edge, a stabiliser, sections through a screw, the E73 (the module before review 26; not re-shot for the ESP32-S3) and the battery |
 
 Rebuild: `extract.py SPLIT_TKL_DIR geo.json` → `plates.py geo.json board_facts.json plates.json`, then
@@ -276,5 +285,5 @@ the assembled STLs into SolidCraft with `file.insert_step` / `file.insert_mesh`,
 - [ ] Print the test pieces (above), the switch cap first; set the print's XY scale from the hole-to-hole test.
 - [ ] Check the switch cap's fork on a PCM12SMTR and measure the cells (≤ 20.5 mm wide); regenerate if either differs.
 - [ ] Print a split-edge piece with two magnets and check the pull through the 1.7 mm gap.
-- [ ] Per keyboard: 10 × M2 × 5 countersunk (DIN 7991, head Ø4.0), 10 × M2 × 3 heat-set inserts (OD 3.2), 6 × 10 × 2 × 2 mm N52 magnets (magnetised through 2 mm), a 0.5–1 mm foam pad per cell, a 1.25 mm hex bit (M2 DIN 7991), stick-on feet
+- [ ] Per keyboard: 14 × M2 × 5 countersunk (DIN 7991 / ISO 10642, head Ø4.0; A2 stainless, so the screws don't pull on the magnets or sit as steel near the antenna), 14 × M2 × 3 heat-set inserts (OD 3.2), 6 × 10 × 2 × 2 mm N52 magnets (magnetised through 2 mm), a 0.5–1 mm foam pad per cell, a 1.25 mm hex bit (M2 DIN 7991), stick-on feet
       ≥ 1 mm.
