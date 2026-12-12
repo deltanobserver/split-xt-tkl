@@ -22,8 +22,12 @@ across the half between the rows, and between neighbouring keys in each row wher
 (the rows are staggered, so these don't line up from row to row).  A rib keeps RIB_CLR from every part body (plates.py
 keep_body) and is cut where it can't.  The outer wall, the screw bosses and the magnet blocks complete it.
 
-Fastening: M2.5 countersunk screws from the top into hex nuts pressed into recesses in the bottom part's underside
-(FASTENER=nut, the default), or into heat-set inserts from its top face (FASTENER=insert; FDM only, resin doesn't melt).
+Fastening (2026-12-13, the user's request: no screw heads on top): M2.5 countersunk screws from the bottom face up
+through the bottom part and the PCB's plated mounting holes into heat-set inserts melted into the top part from the
+inside (FASTENER=top_insert, the default; FDM only).  The insert's upper TI_L - its grip sits in a blind hole under a
+TI_SKIN skin of top plate, the rest hangs through the PCB's 4.2 mm hole (and locates the board).  The older layouts,
+screws from the top into hex nuts in the bottom part (FASTENER=nut) or into inserts in its top face (FASTENER=insert),
+are kept.
 Location (2026-12-13, the user's request: the locating pin was too fine to print true; it is gone): the top part's
 skirt locates the PCB, and carries on down as the case's outer wall ("waterfall", the user's design), round all but the
 USB-C ports and the power switch's window; the bottom part sits inside it, FIT_CLR a side, its face BOT_RECESS up, so
@@ -44,7 +48,7 @@ import manifold3d as m3
 
 GEO, PLATES, OUT = sys.argv[1:4]
 os.makedirs(OUT, exist_ok=True)
-FASTENER = os.environ.get('FASTENER', 'nut')
+FASTENER = os.environ.get('FASTENER', 'top_insert')
 
 Z_TOP, Z_PLATE = 2.2, 1.0               # top plate 1.0 .. 2.2, upper spacer 0 .. 1.0 (Kailh's 2.20 flange-to-base)
 PCB_T = 1.6
@@ -69,7 +73,18 @@ NUT_AF_RECESS, NUT_RECESS = 5.15, 2.3   # press fit in PETG (tune on the test pi
 INSERT_HOLE, INSERT_DEPTH = 3.2, 3.2    # heat-set insert M2.5 x 3.0 (OD 3.5): pilot hole and depth from the top face
 BOSS_WALL = 0.6                         # material round a recess / insert hole
 MIN_BOSS_WALL, PART_GAP = 0.4, 0.2      # where a part is nearer: the wall left, and the gap to the part
-SCREW_L = {'nut': 7, 'insert': 6}[FASTENER]   # M2.5 countersunk (ISO 10642): x 7 into the nut, x 6 into an insert
+SCREW_L = {'nut': 7, 'insert': 6, 'top_insert': 6}[FASTENER]   # M2.5 countersunk (ISO 10642): x 7 into the nut, x 6 into an insert
+# FASTENER=top_insert (2026-12-13): the insert is a generic knurled brass M2.5 x 3 x 3.5 (L 3.0, OD 3.5); it has to pass
+# the PCB's plated 4.2 mm mounting holes (MountingHole_M2.5_SMTSO, JLC +-0.08), so OD <= ~3.8: CNC Kitchen's M2.5 x 4
+# (OD ~4.0) and ruthex's M2.5 x 5.7 (OD 4.6) don't fit.  Melted in from the inside (the top part face down), its top
+# TI_GAP under the hole's end (room for the plastic it pushes ahead), TI_SKIN of top plate over that.
+TI_OD = float(os.environ.get('TI_OD', 3.5))
+TI_L = float(os.environ.get('TI_L', 3.0))
+TI_HOLE = float(os.environ.get('TI_HOLE', 3.2))    # melt-in hole (tune on a test piece: the knurl's OD less 0.3)
+TI_SKIN, TI_GAP = 0.6, 0.2              # top plate over the hole (3 layers: the top face stays closed); hole past the insert
+TI_WALL = 0.8                           # top part's material round the hole (upper spacer and plate)
+PCB_HOLE = 4.2 - 0.08                   # the board's mounting holes at their smallest
+TI_RECESS = 0.3                         # the bottom part clears the insert's lower end: a TI_OD + 0.5 recess this deep
 CUT_ALLOW = float(os.environ.get('CUT_ALLOW', 0.05))   # rev10-2: the plate's cut-outs this much larger each side in the
                                         # print (14.0 -> 14.10; the housing is 13.95 +/- 0.05 and printed holes come out
                                         # small: tune on the two-key test piece, e.g. 0.025 for resin)
@@ -326,14 +341,16 @@ for side in ('left', 'right'):
     # (opened a hair under PRINT_WEB: the band is RIM_W = PRINT_WEB wide, and a full opening erases it).  In the open
     # zones it is the riser that closes the front face under the skirt, round the USB-C shells and the switch's window
     walls = unary_union([grid_ribs, opened(rim_b, PRINT_WEB - 0.1)])
-    boss_r = (NUT_AF_RECESS / math.sqrt(3) if FASTENER == 'nut' else INSERT_HOLE / 2) + BOSS_WALL
+    boss_r = (NUT_AF_RECESS / math.sqrt(3) if FASTENER == 'nut' else CSK_D / 2 if FASTENER == 'top_insert' else INSERT_HOLE / 2) + BOSS_WALL
+    fast_shape = lambda h, x, y: (hexagon(x, y, NUT_AF_RECESS, nut_rot[h]) if FASTENER == 'nut' else
+                                  disc(x, y, CSK_D) if FASTENER == 'top_insert' else disc(x, y, INSERT_HOLE))   # the widest recess
     boss_need, boss_wall, nut_rot, nut_edge = {}, {}, {}, {}
     for h, (x, y) in holes.items():
         # design review 2: each nut recess turned 0 or 30 deg, whichever leaves more wall to the parts and the faces
         # (left H5 by the split face: 1.43 mm at 30, 1.03 at 0)
         nut_rot[h] = max((0, 30), key=lambda a: min(hexagon(x, y, NUT_AF_RECESS, a).distance(hard) - PART_GAP,
                                                     hexagon(x, y, NUT_AF_RECESS, a).distance(inner.exterior)))
-        recess = hexagon(x, y, NUT_AF_RECESS, nut_rot[h]) if FASTENER == 'nut' else disc(x, y, INSERT_HOLE)
+        recess = fast_shape(h, x, y)
         wall = recess.distance(hard) - PART_GAP         # the boss is cut back to PART_GAP from a part
         assert wall >= MIN_BOSS_WALL, (side, h, 'recess too near a part: wall %.2f' % wall)
         nut_edge[h] = round(recess.distance(inner.exterior), 2)   # the bottom part's own wall (the case wall outside it)
@@ -348,8 +365,7 @@ for side in ('left', 'right'):
     faces = [(a[0], min(a[1], b[1]), max(a[1], b[1])) for a, b in zip(ex, ex[1:])
              if abs(a[0] - b[0]) < 1e-6 and abs(a[1] - b[1]) >= MAG_L + 2 * (MAG_CLR + MAG_END) and abs(a[0] - split_x) < 25
              and plate.contains(Point(a[0] + s_in * 0.3, (a[1] + b[1]) / 2))]
-    nuts = unary_union([hexagon(x, y, NUT_AF_RECESS, nut_rot[h]) if FASTENER == 'nut' else disc(x, y, INSERT_HOLE)
-                        for h, (x, y) in holes.items()])
+    nuts = unary_union([fast_shape(h, x, y) for h, (x, y) in holes.items()])
     floor_full_2d = inner.difference(pinholes)
     mag_back = {}
     def mag_pocket(xf, yc):
@@ -394,7 +410,7 @@ for side in ('left', 'right'):
     assert clash < 1e-3, (side, 'walls hit a part', clash, [[round(v, 2) for v in q.bounds] for q in polys(walls.difference(unary_union(list(boss_need.values()))).intersection(body_rim))])
 
     # ---- 3D, case frame
-    screws = unary_union([disc(x, y, SCREW_D) for x, y in holes.values()])
+    screws = unary_union([disc(x, y, SCREW_D) for x, y in holes.values()]) if FASTENER != 'top_insert' else Polygon()
     cutouts = unary_union([Polygon(i) for p_ in polys(top_plate) for i in p_.interiors])   # switch and stabiliser cut-outs
     top_plate_p = unary_union([Polygon(p_.exterior) for p_ in polys(top_plate)]).difference(cutouts.buffer(CUT_ALLOW, join_style=2))
     # (first-layer squish at the cut-outs: the slicer's elephant-foot compensation)
@@ -412,9 +428,17 @@ for side in ('left', 'right'):
     labels = unary_union([text_poly(lab, x, LABEL_Y, LABEL_H) for x, lab in PL[side]['ports']])
     assert top_plate.buffer(-0.5).contains(labels), (side, 'port label off the solid top plate')
     top = top - slab(labels, Z_TOP - LABEL_D, Z_TOP + 0.01)
-    hcsk = (CSK_D - SCREW_D) / 2                        # 90 deg: depth = radius difference
-    for x, y in holes.values():
-        top = top - m3.Manifold.cylinder(hcsk + 0.01, SCREW_D / 2, CSK_D / 2 + 0.01, SEG).translate((x, y, Z_TOP - hcsk))
+    if FASTENER == 'top_insert':
+        ti_top = Z_TOP - TI_SKIN - TI_GAP; ti_bot = ti_top - TI_L      # the insert, installed
+        assert TI_OD + 2 * 0.15 <= PCB_HOLE, ('insert too wide for the PCB hole', TI_OD)
+        for h, (x, y) in holes.items():
+            ring = disc(x, y, TI_HOLE + 2 * TI_WALL)
+            assert ring.difference(upper).area < 1e-3 and ring.difference(top_plate_p).area < 1e-3, (side, h, 'no wall round the insert')
+            top = top - m3.Manifold.cylinder(Z_TOP - TI_SKIN + 0.01, TI_HOLE / 2, TI_HOLE / 2, SEG).translate((x, y, -0.01))
+    else:
+        hcsk = (CSK_D - SCREW_D) / 2                    # 90 deg: depth = radius difference
+        for x, y in holes.values():
+            top = top - m3.Manifold.cylinder(hcsk + 0.01, SCREW_D / 2, CSK_D / 2 + 0.01, SEG).translate((x, y, Z_TOP - hcsk))
     ZB = Z_BOT + BOT_RECESS                             # the bottom part's face (waterfall: inside the wall)
     zf, zs, zw = ZB + FLOOR, -PCB_T - SHALLOW, -PCB_T
     zb = ZB + BATT_FLOOR; assert zf < zb < zs and zs - ZB >= 0.8
@@ -426,6 +450,8 @@ for side in ('left', 'right'):
     if FASTENER == 'nut':
         cut = unary_union([hexagon(x, y, NUT_AF_RECESS, nut_rot[h]) for h, (x, y) in holes.items()]); zc = ZB + NUT_RECESS
         below, above_c = cut, sb                        # the recess up to zc, the screw hole above
+    elif FASTENER == 'top_insert':
+        zc = ZB; below, above_c = sb, sb                # the screw hole all the way (countersink and the insert's recess below)
     else:
         cut = unary_union([disc(x, y, INSERT_HOLE) for x, y in holes.values()]); zc = zw - INSERT_DEPTH
         below, above_c = Polygon(), cut                 # blind: the insert's hole from zc up
@@ -449,6 +475,26 @@ for side in ('left', 'right'):
              else floor_deep if zm < zs else walls if zm < zr else walls_pcb)
         g = g.difference(below if zm < zc else above_c)
         sl = slab(g, z0, z1); bot = sl if bot is None else bot + sl
+    fast_vis = None                                     # the screws and inserts, as assembled (case frame; SolidCraft)
+    if FASTENER == 'top_insert':
+        hb = (CSK_D - SCREW_D_BOT) / 2                  # countersink in the bottom face, 90 deg
+        tip = ZB + SCREW_L
+        for x, y in holes.values():
+            bot = bot - m3.Manifold.cylinder(hb + 0.01, CSK_D / 2 + 0.01, SCREW_D_BOT / 2, SEG).translate((x, y, ZB - 0.01))
+            bot = bot - m3.Manifold.cylinder(TI_RECESS + 0.01, (TI_OD + 0.5) / 2, (TI_OD + 0.5) / 2, SEG).translate((x, y, zw - TI_RECESS))
+            screw = (m3.Manifold.cylinder(CSK_D / 2 - 2.5 / 2, CSK_D / 2, 2.5 / 2, SEG).translate((x, y, ZB)) +
+                     m3.Manifold.cylinder(tip - ZB - (CSK_D / 2 - 2.5 / 2), 2.5 / 2, 2.5 / 2, SEG).translate((x, y, ZB + CSK_D / 2 - 2.5 / 2)))
+            insert = m3.Manifold.cylinder(TI_L, TI_OD / 2, TI_OD / 2, SEG).translate((x, y, ti_bot)) - \
+                m3.Manifold.cylinder(TI_L + 0.02, 2.5 / 2, 2.5 / 2, SEG).translate((x, y, ti_bot - 0.01))
+            fast_vis = (fast_vis + screw + insert) if fast_vis is not None else screw + insert
+        # a 1.44 / 1.76 board moves the bottom part (and the screw) 0.16 up / down
+        assert tip + 0.16 <= Z_TOP - TI_SKIN - 0.3, ('screw tip too near the top skin', tip)
+        assert tip - 0.16 >= ti_top - 1.0, ('screw too short', tip)
+        assert ti_bot - 0.16 >= zw - TI_RECESS + 0.05, ('insert on the bottom part', ti_bot)
+        ti_rep = {'insert': 'M2.5 x %.1f, OD %.1f' % (TI_L, TI_OD), 'hole': [TI_HOLE, round(Z_TOP - TI_SKIN, 2)], 'skin_mm': TI_SKIN,
+                  'insert_z': [round(ti_bot, 2), round(ti_top, 2)], 'grip_in_top_part_mm': round(ti_top - max(ti_bot, 0.0), 2),
+                  'through_pcb_hole_radial_clr_mm': round((PCB_HOLE - TI_OD) / 2, 3), 'screw_tip_z': round(tip, 2),
+                  'bottom_csk': [CSK_D, round(hb, 2)]}
     mag_z = ZB + MAG_FLOOR                              # the slot's floor; open to the top of the walls (under the PCB)
     for xf, yc in MAGNETS:                              # and towards the wall
         mx0, my0, mx1, my1 = mag_pocket(xf, yc).bounds
@@ -552,7 +598,7 @@ for side in ('left', 'right'):
            'battery_height_mm': round(Z_PLATE - zb, 2), 'battery_floor_mm': BATT_FLOOR, 'module_floor_mm': FLOOR, 'module_pocket_mm2': round(modp.area, 1), 'module_clearance_worst_mm': round(mod_clr, 2),
            'module_clearance_nominal_mm': round(zw - zf - 2.4 - SOLDER_T, 2), 'overall_mm': round(Z_TOP - Z_BOT, 2),
            'floor_deep_mm': FLOOR, 'floor_shallow_mm': round(zs - ZB, 2),
-           'screw': 'M2.5 x %d countersunk, tip %.1f' % (SCREW_L, Z_TOP - SCREW_L), 'fastener': FASTENER, 'usb': usb_rep,
+           'screw': 'M2.5 x %d countersunk, tip %.1f' % (SCREW_L, (ZB + SCREW_L) if FASTENER == 'top_insert' else Z_TOP - SCREW_L), 'fastener': FASTENER, 'usb': usb_rep,
            'skirt': {'volume_mm3': round(skirt.volume(), 1), 'min_w_mm': skirt_w, 'clr': [PCB_CLR, PCB_CLR_USB]}, 'wall': wall_rep, 'stab_wire_cover': stab_rep, 'switch_cap': cap_rep,
            'pcb_support_mm2': round(walls_pcb.area, 1),
            'grid': {'rib_w_mm': RIB_W, 'rib_clr_mm': RIB_CLR, 'rows': len(rows), 'cross_ribs_y': hy, 'rib_area_kept': rib_kept,
@@ -561,6 +607,9 @@ for side in ('left', 'right'):
         nut0 = ZB + NUT_RECESS - NUT_T
         rep['nut_z'] = [round(nut0, 2), round(nut0 + NUT_T, 2)]
         rep['thread_engaged_mm'] = round(min(nut0 + NUT_T, -PCB_T) - max(Z_TOP - SCREW_L, nut0), 2)
+    elif FASTENER == 'top_insert':
+        rep['thread_engaged_mm'] = round(min(tip, ti_top) - ti_bot, 2)
+        rep['top_insert'] = ti_rep
     else:
         rep['thread_engaged_mm'] = round(zw - max(Z_TOP - SCREW_L, zc), 2)
         assert Z_TOP - SCREW_L > ZB, 'screw tip out of the bottom face'
@@ -571,6 +620,8 @@ for side in ('left', 'right'):
     bot_p = bot.translate((0, 0, -ZB))
     for nm, man in (('top', top), ('bottom', bot), ('switch-cap', cap)):   # case frame, as assembled (SolidCraft, renders)
         write_stl(man, os.path.join(OUT, 'split-tkl-case-%s-%s.stl' % (nm, side)))
+    if fast_vis is not None:                            # not printed: the screws and inserts for the assembly
+        write_stl(fast_vis, os.path.join(OUT, 'split-tkl-case-fasteners-%s.stl' % side))
     tri, n = write_stl(cap_p, os.path.join(OUT, 'split-tkl-print-switch-cap.stl'))   # the same part on both halves
     rep['switch_cap']['overhang_mm2'] = round(overhangs(tri, n)[0], 3)
     for nm, man in (('top', top_p), ('bottom', bot_p)):

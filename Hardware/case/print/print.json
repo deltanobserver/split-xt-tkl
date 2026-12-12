@@ -1,8 +1,8 @@
 {
  "parts": {
   "left": {
-   "top_volume_mm3": 30502.8,
-   "bottom_volume_mm3": 28177.4,
+   "top_volume_mm3": 30547.8,
+   "bottom_volume_mm3": 28220.1,
    "top_bbox": [
     -1.3,
     -120.05,
@@ -19,11 +19,11 @@
     1.3,
     -1.6
    ],
-   "top_genus": 53,
+   "top_genus": 48,
    "bottom_genus": 7,
    "upper_on_plate_mm2": 0.0,
    "walls_on_floor_mm2": 0.0,
-   "walls_area": 2501.3,
+   "walls_area": 2460.4,
    "upper_area": 10020.3,
    "boss_wall_mm": {
     "H1": 0.6,
@@ -66,11 +66,11 @@
     "H5": 30
    },
    "nut_to_bottom_part_edge_mm": {
-    "H1": 1.87,
-    "H2": 8.21,
-    "H3": 19.23,
-    "H4": 0.62,
-    "H5": 47.78
+    "H1": 1.95,
+    "H2": 8.41,
+    "H3": 19.7,
+    "H4": 0.7,
+    "H5": 48.25
    },
    "deep_on_floor_mm2": 0.0,
    "battery_height_mm": 5.2,
@@ -82,8 +82,8 @@
    "overall_mm": 7.4,
    "floor_deep_mm": 0.4,
    "floor_shallow_mm": 1.0,
-   "screw": "M2.5 x 7 countersunk, tip -4.8",
-   "fastener": "nut",
+   "screw": "M2.5 x 6 countersunk, tip 1.0",
+   "fastener": "top_insert",
    "usb": {
     "169.3": {
      "opening_w": 9.34,
@@ -184,7 +184,7 @@
     "genus": 0,
     "overhang_mm2": 1.896
    },
-   "pcb_support_mm2": 2446.9,
+   "pcb_support_mm2": 2406.1,
    "grid": {
     "rib_w_mm": 1.0,
     "rib_clr_mm": 0.5,
@@ -201,28 +201,42 @@
     "rib_area_kept": 0.818,
     "ribs_mm2": 1840.6
    },
-   "nut_z": [
-    -4.7,
-    -2.7
-   ],
-   "thread_engaged_mm": 2.0,
+   "thread_engaged_mm": 2.6,
+   "top_insert": {
+    "insert": "M2.5 x 3.0, OD 3.5",
+    "hole": [
+     3.2,
+     1.6
+    ],
+    "skin_mm": 0.6,
+    "insert_z": [
+     -1.6,
+     1.4
+    ],
+    "grip_in_top_part_mm": 1.4,
+    "through_pcb_hole_radial_clr_mm": 0.31,
+    "screw_tip_z": 1.0,
+    "bottom_csk": [
+     5.0,
+     0.9
+    ]
+   },
    "top_overhang_mm2": 13.31,
    "top_overhang_z": [
     0.3,
-    0.95
+    1.2
    ],
-   "top_triangles": 25958,
-   "bottom_overhang_mm2": 74.75,
+   "top_triangles": 24286,
+   "bottom_overhang_mm2": 0.0,
    "bottom_overhang_z": [
     1.0,
-    2.3,
     3.2
    ],
-   "bottom_triangles": 24708
+   "bottom_triangles": 23864
   },
   "right": {
-   "top_volume_mm3": 34003.6,
-   "bottom_volume_mm3": 30917.8,
+   "top_volume_mm3": 34048.6,
+   "bottom_volume_mm3": 30964.7,
    "top_bbox": [
     186.737,
     -120.05,
@@ -239,11 +253,11 @@
     1.3,
     -1.6
    ],
-   "top_genus": 59,
+   "top_genus": 54,
    "bottom_genus": 7,
    "upper_on_plate_mm2": 0.0,
    "walls_on_floor_mm2": 0.0,
-   "walls_area": 2629.9,
+   "walls_area": 2590.7,
    "upper_area": 11344.8,
    "boss_wall_mm": {
     "H1": 0.6,
@@ -286,11 +300,11 @@
     "H5": 30
    },
    "nut_to_bottom_part_edge_mm": {
-    "H1": 1.87,
-    "H2": 8.21,
-    "H3": 19.23,
-    "H4": 0.62,
-    "H5": 47.78
+    "H1": 1.95,
+    "H2": 8.41,
+    "H3": 19.7,
+    "H4": 0.7,
+    "H5": 48.25
    },
    "deep_on_floor_mm2": 0.0,
    "battery_height_mm": 5.2,
@@ -302,8 +316,8 @@
    "overall_mm": 7.4,
    "floor_deep_mm": 0.4,
    "floor_shallow_mm": 1.0,
-   "screw": "M2.5 x 7 countersunk, tip -4.8",
-   "fastener": "nut",
+   "screw": "M2.5 x 6 countersunk, tip 1.0",
+   "fastener": "top_insert",
    "usb": {
     "223.3": {
      "opening_w": 9.34,
@@ -412,7 +426,7 @@
     "genus": 0,
     "overhang_mm2": 1.896
    },
-   "pcb_support_mm2": 2589.8,
+   "pcb_support_mm2": 2550.6,
    "grid": {
     "rib_w_mm": 1.0,
     "rib_clr_mm": 0.5,
@@ -429,31 +443,45 @@
     "rib_area_kept": 0.802,
     "ribs_mm2": 1945.7
    },
-   "nut_z": [
-    -4.7,
-    -2.7
-   ],
-   "thread_engaged_mm": 2.0,
+   "thread_engaged_mm": 2.6,
+   "top_insert": {
+    "insert": "M2.5 x 3.0, OD 3.5",
+    "hole": [
+     3.2,
+     1.6
+    ],
+    "skin_mm": 0.6,
+    "insert_z": [
+     -1.6,
+     1.4
+    ],
+    "grip_in_top_part_mm": 1.4,
+    "through_pcb_hole_radial_clr_mm": 0.31,
+    "screw_tip_z": 1.0,
+    "bottom_csk": [
+     5.0,
+     0.9
+    ]
+   },
    "top_overhang_mm2": 13.31,
    "top_overhang_z": [
     0.3,
     1.2
    ],
-   "top_triangles": 26724,
-   "bottom_overhang_mm2": 74.75,
+   "top_triangles": 25064,
+   "bottom_overhang_mm2": 0.0,
    "bottom_overhang_z": [
     1.0,
-    2.3,
     3.2
    ],
-   "bottom_triangles": 25490
+   "bottom_triangles": 24390
   }
  },
  "params": {
   "GEO": ".work/plates/geo.json",
   "PLATES": ".work/grid/plates.json",
   "OUT": "Hardware/case/print",
-  "FASTENER": "nut",
+  "FASTENER": "top_insert",
   "Z_TOP": 2.2,
   "Z_PLATE": 1.0,
   "PCB_T": 1.6,
@@ -481,7 +509,15 @@
   "BOSS_WALL": 0.6,
   "MIN_BOSS_WALL": 0.4,
   "PART_GAP": 0.2,
-  "SCREW_L": 7,
+  "SCREW_L": 6,
+  "TI_OD": 3.5,
+  "TI_L": 3.0,
+  "TI_HOLE": 3.2,
+  "TI_SKIN": 0.6,
+  "TI_GAP": 0.2,
+  "TI_WALL": 0.8,
+  "PCB_HOLE": 4.12,
+  "TI_RECESS": 0.3,
   "CUT_ALLOW": 0.05,
   "FIT_CLR": 0.15,
   "BOT_RECESS": 0.2,

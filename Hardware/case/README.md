@@ -2,7 +2,7 @@
 
 **The case is printed:** two parts per half, 7.4 mm overall, the PCB recessed inside the top part's skirt, the top
 part's outer wall running the full height with the bottom part set inside it ("waterfall", 13 Dec 2026), five M2.5
-screws per half into hex nuts. Review 23 reworked the PCB for it: the board's edge sits 1.0 mm inside the case's faces
+screws per half from underneath into heat-set inserts in the top part, so the top face shows no screws. Review 23 reworked the PCB for it: the board's edge sits 1.0 mm inside the case's faces
 (0.7 mm along the USB-C ports), the USB-C receptacles' faces are flush with the outer face, and the battery pocket's
 outer wall is 2.0 mm.
 
@@ -66,8 +66,8 @@ ordered or printed: print the test pieces first (below).
 | Bottom part | −5.0 .. −1.6 | floor and ribs in one piece, inside the top part's wall, its face 0.2 mm up |
 
 - **No supports inside:** each part prints visible face down, a plate with its spacer standing on it. The generator
-  checks every downward face of the meshes. The only overhangs are the five nut-recess ceilings per half (5 mm
-  bridges, which print without supports), the ceilings of the debossed port labels (~0.4 mm bridges on the top part's
+  checks every downward face of the meshes. Since the inserts replaced the nuts (13 Dec 2026) the bottom part
+  has none (its countersinks are 45° cones); the only overhangs are the ceilings of the debossed port labels (~0.4 mm bridges on the top part's
   bed face) and the switch cap's fork slot (the magnet slots open upwards since 13 Dec 2026: no roofs). The top part
   prints face down with its outer wall standing 7.4 mm up round the edge; the stabiliser wire covers are its first
   layer.
@@ -167,30 +167,41 @@ ordered or printed: print the test pieces first (below).
     to housing base), so the hooks sit in the spacer's reliefs (6.0 × 0.6 mm, all four sides) and **don't latch**: the
     switches are held by the stack and their solder. Hold the top part, the switches and the PCB together while
     soldering (a few switches at the corners first).
-- **Fixings:** 5 per half, M2.5 × 7 countersunk hex socket screws (90°, **head Ø5.0, k 1.5**: sold as "DIN 7991 M2.5";
-  ISO 10642's and DIN 7991's tables formally start at M3. ISO-style heads are sized to a sharp 90° cone up to Ø5.9,
-  which in this Ø5.0 countersink stands up to 0.44 mm proud: then it touches the keycaps over H3 / H5 (the 0.25u gaps)
-  and the space bars' rims over H4 (rev10-2). Check that a head sits flush on the test piece) from the top into DIN 934 M2.5 hex nuts, pressed into
-  recesses (5.15 AF, 2.3 deep) in the bottom part's underside. Each recess is turned 0° or 30°, whichever leaves more
-  wall (`print.json` `nut_rot_deg`). 5.15 AF grips a DIN 934 nut (4.82–5.00 AF) only because FDM prints it undersize:
-  in a resin print the nuts are loose, so fix them with a drop of CA glue.
+- **Fixings (13 Dec 2026, your request: nothing showing on top):** 5 per half, **M2.5 × 6 countersunk hex socket
+  screws from the bottom face** up through the bottom part and the PCB's mounting holes into **M2.5 × 3 heat-set inserts
+  (OD 3.5)** melted into the top part from the inside (`FASTENER=top_insert`, the default; FDM only). Each insert sits in a
+  Ø3.2 blind hole (`TI_HOLE`) that stops 0.6 mm under the top face, so **the top face is closed over every fixing**; the
+  insert's top is 0.2 mm short of the hole's end (room for the plastic it pushes ahead), z 1.4, and its lower half
+  hangs down through the PCB's plated 4.2 mm hole (0.31 mm a side at the hole's smallest), locating the board, to the
+  PCB's underside; the bottom part clears its end with a Ø4.0 × 0.3 mm recess.
+  - **Grip: only 1.4 mm of the insert is in plastic** (the top part is 2.2 mm thick above the PCB, less the skin): fine
+    for holding the case shut, but **snug the screws gently** or the insert spins. Check pull-out and spin on a test
+    piece. Thread engaged: 2.6 mm (screw tip at z 1.0, 0.6 mm under the skin's underside; the board's ±0.16 moves it).
+  - **The insert must be ≤ ~3.8 mm across** to pass the PCB's 4.2 mm hole: the common generic "M2.5 × 3 × 3.5"
+    knurled brass inserts fit; CNC Kitchen's M2.5 × 4 (~4.0 mm) and ruthex's M2.5 × 5.7 (4.6 mm) don't. `TI_OD`,
+    `TI_L`, `TI_HOLE` follow the part you buy.
+  - **Heads:** a Ø5.0 90° countersink 0.9 mm deep in the bottom part's face (the head sits 0.2 mm inside the wall's edge).
+    Heads sold as "DIN 7991 M2.5" are Ø5.0, k 1.5; ISO-style heads sized to a sharp cone (up to Ø5.9) stand up to
+    0.44 mm proud, which the ≥ 1 mm feet clear.
+  - The old layouts are kept: `FASTENER=nut` (screws from the top into nuts in the bottom part) and `FASTENER=insert`
+    (screws from the top into inserts in the bottom part).
   - **Pattern:** every hole but H4 has a mirror partner about the keyboard's centre line, with the same name on both halves:
     H1 top outer corner and H2 at the battery pocket's inner end, on one line in the top strip; H5 and H3 in the 0.25u
     gap beside the outer key block; H4 at the bottom split corner, under the space bar (the right one 7.05 mm nearer
     the split than its mirror site, clear of the Space stabiliser's flange: review 25)
     (`print/preview-fasteners.png`; positions in `../kicad/split-tkl/README.md`, Mounting holes).
-  - **Offset from the case face:** at least 3.9 mm for the hole centre (the nut recess keeps 0.8 mm of wall, the PCB pad
-    0.5 mm to the board's edge); the corner holes H1 sit at 5.3 mm, which leaves 2.8 mm of plastic outside the head; H4 (y −116.0, by the space bars) at 4.05 mm, ~1.55 mm.
-  - The nut sits 0.3 mm inside the bottom part's face (z −4.7 .. −2.7); the screw tip is at −4.8, with 2.0 mm of thread engaged. Right and left H4 keep 0.62 mm of the bottom part's own wall outside the recess, with the top part's wall outside that.
-  - No washers: the upper spacer is solid round the screw.
-  - The bottom part's hole above each nut is Ø3.2 (0.35 mm radial; rev10-1, was 2.9), so a small print-scale mismatch
-    between the two parts (the nut is held by the bottom part, the countersink by the top) doesn't tip the head.
+  - **Offset from the case face:** at least 3.9 mm for the hole centre (the PCB pad 0.5 mm to the board's edge); the
+    corner holes H1 sit at 5.3 mm; H4 (y −116.0, by the space bars) at 4.05 mm: its countersink keeps 0.7 mm of the
+    bottom part's own wall, with the top part's wall outside that.
+  - The top part is solid round each insert (0.8 mm at least: the generator checks the upper spacer and the plate).
+  - The bottom part's hole is Ø3.2 (0.35 mm radial), so a small print-scale mismatch between the two parts doesn't
+    bind the screw.
   - **Top inner corners:** the point of each half's outline furthest from a screw is the top corner by the split, by the
     USB-C ports (94 mm left, 113 mm right). Neither half takes a screw there (the right bar's USB power path leaves no
     site even for M2 without re-routing it), so that corner is held by the waterfall wall round the bottom part and the screws ~70 mm
     away. The module doesn't bear on the floor (0.39–0.7 mm clear, review 26), but the USB-C plugs load it: an
     angled unplug or a cable tug lifts the top part and PCB off the rim there (rev10-12). So a strip of thin double-sided
-    tape on the rim in that corner is part of the build (assembly step 5); flatten a warped bottom part first. Next board
+    tape on the rim in that corner is part of the build (assembly step 4); flatten a warped bottom part first. Next board
     spin: reserve an M2 site by the LINK port when the bar's power path is re-routed.
 - **Magnets (rev10-12):** three **10 × 2 × 2 mm N52 block magnets** per half, magnetised through the 2 mm (across the
   split face), hold joined halves together (the split steps already lock them front to back; only pulling apart was
@@ -210,14 +221,13 @@ ordered or printed: print the test pieces first (below).
   1.76 mm closes the case without regenerating.
 - **Feet:** four stick-on feet per half (8 in all), ≥ 1 mm, at the outer corners, clear of the RESET / BOOT pin holes
   (on the bottom part, 0.2 mm up inside the wall's edge: a 1 mm foot stands 0.8 mm proud of it).
-  - `FASTENER=insert` makes heat-set insert holes instead: 3.2 × 3.2 mm from the top face, for M2.5 × 3 inserts with
-    a 3.5 mm OD, and M2.5 × 6 screws. That's FDM only: resin doesn't melt.
 - **No locating pin (13 Dec 2026, your request):** the Ø2.5 mm pin through the PCB's LOC1 hole printed too coarsely to
   fit. The skirt locates the PCB and the waterfall wall (above) locates the two parts. The board's LOC1 hole (Ø2.6 NPTH) is left
   unused.
 - **Test pieces before the full parts:**
   - two keys with the plate thickness (the cut-out fit, `CUT_ALLOW`);
-  - a nut recess (press fit);
+  - an insert in a strip of top plate (2.2 mm, the Ø3.2 hole 1.6 deep): the skin must stay flat on the top face, and
+    the insert must not spin out at the torque you use;
   - a corner of the waterfall wall with the bottom part's edge in it (0.15 mm a side), and a USB-C port's riser;
   - a stabiliser with its wire fitted from below under the 0.2 mm cover;
   - the switch cap on a PCM12 (the fork's fit, the knob's travel): **print this first**, with fork widths in 0.05 mm
@@ -231,6 +241,7 @@ ordered or printed: print the test pieces first (below).
 |---|---|
 | `split-tkl-print-{top,bottom}-{left,right}.stl` | For the slicer: in print orientation, bed at z 0 (the top parts turned face down by a 180° rotation about x). **Top parts from before 11 Dec 2026 (commit after 3306c3e) were mirror images** (the generator negated z instead of rotating): discard any printed from them and re-slice. The bottom parts and the switch cap were never affected. |
 | `split-tkl-case-{top,bottom}-{left,right}.stl` | As assembled (case frame), for SolidCraft |
+| `split-tkl-case-fasteners-{left,right}.stl` | The screws and inserts as assembled (not printed), for SolidCraft |
 | `split-tkl-print-switch-cap.stl`, `split-tkl-case-switch-cap-{left,right}.stl` | The power-switch cap: print orientation (knob up), and as assembled |
 | `print.json` | Volumes, checks, parameters |
 | `preview-{top,bottom}-*.png` | The layers of each part |
@@ -245,21 +256,20 @@ the assembled STLs into SolidCraft with `file.insert_step` / `file.insert_mesh`,
 ## Assembly order
 
 0. Flash the firmware over each half's main USB-C port (hold BOOT, press RESET, release BOOT: the ESP32-S3's ROM bootloader; review 26) and test the half before casing it. The bottom part's two pin holes reach RESET and BOOT once it is cased.
-1. Fit the stabilisers (Kailh Choc V2) in the top part: they can't be reached once the switches are soldered. Clip the housings in from the top, then turn the top part face down and fit each wire from below, its crossbar in the groove under the plate's wire cover. Lay the PCB into the top part (it drops inside the skirt), push the 90 switches
+1. Melt the 10 inserts into the top parts from the inside (top part face down, iron at the print temperature + ~10 °C, push each until its top is 0.2 mm short of the hole's end; don't push through the skin). Fit the stabilisers (Kailh Choc V2) in the top part: they can't be reached once the switches are soldered. Clip the housings in from the top, then turn the top part face down and fit each wire from below, its crossbar in the groove under the plate's wire cover. Lay the PCB into the top part (it drops inside the skirt, its mounting holes over the inserts), push the 90 switches
    through the top part into the PCB (the hooks don't latch: hold the top part, switches and PCB together and solder a few
    corner switches first) and solder them from below: the switches now hang the PCB from the top part.
 2. With the board face down, drop the switch cap onto SW101's lever (notch onto the lever, knob towards the edge).
-3. Press the 5 nuts into the bottom part's recesses (a drop of CA glue in a resin print).
-4. Stick a 0.5–1 mm foam pad on the battery floor, drop the cell into the pocket, run its leads along the channel and solder them to J103's back pads.
+3. Stick a 0.5–1 mm foam pad on the battery floor, drop the cell into the pocket, run its leads along the channel and solder them to J103's back pads.
    Glue the magnets into their slots in the bottom parts (a drop of CA or epoxy, pushed down onto the slot's floor and out against its open side, flush with the bottom part's edge): the left half's three first, all the same pole outwards; then
    butt the bottom parts together, let each right magnet snap onto its partner through the split faces, and push it straight down its slot without turning it.
-5. Put a strip of thin double-sided tape on the rim at the top corner by the USB-C ports. Lower the bottom part into the top part's wall (the risers go in round the USB-C shells, the cap's flange drops behind the lip) and fit the five M2.5 × 7
-   countersunk screws from the top. Snug them (right H4: 2.47 mm of plate to the space bar's stabiliser cut-out).
+4. Put a strip of thin double-sided tape on the rim at the top corner by the USB-C ports. Lower the bottom part into the top part's wall (the risers go in round the USB-C shells, the cap's flange drops behind the lip) and fit the five M2.5 × 6
+   countersunk screws from the bottom. Snug them gently (the inserts grip 1.4 mm of plastic).
 
 ## Before ordering
 
 - [ ] Print the test pieces (above), the switch cap first; set the print's XY scale from the hole-to-hole test.
 - [ ] Check the switch cap's fork on a PCM12SMTR and measure the cells (≤ 20.5 mm wide); regenerate if either differs.
 - [ ] Print a split-edge piece with two magnets and check the pull through the 1.7 mm gap.
-- [ ] Per keyboard: 10 × M2.5 × 7 countersunk (head Ø5.0), 10 × DIN 934 M2.5 nuts, 6 × 10 × 2 × 2 mm N52 magnets (magnetised through 2 mm), a 0.5–1 mm foam pad per cell, a 1.5 mm hex bit, stick-on feet
+- [ ] Per keyboard: 10 × M2.5 × 6 countersunk (head Ø5.0), 10 × M2.5 × 3 heat-set inserts ≤ 3.8 mm OD (generic 3.5 mm), 6 × 10 × 2 × 2 mm N52 magnets (magnetised through 2 mm), a 0.5–1 mm foam pad per cell, a 1.5 mm hex bit, stick-on feet
       ≥ 1 mm.
