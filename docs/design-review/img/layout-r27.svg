@@ -448,6 +448,6 @@
 <text class="dt" x="205.50" y="229.88" style="fill:#c0392b;font-size:2.8px">191.50</text>
 <text class="dt" x="215.03" y="248.93" style="fill:#c0392b;font-size:2.8px">201.03</text>
 <text class="dt" x="215.03" y="267.98" style="fill:#c0392b;font-size:2.8px">201.03</text>
-<text class="dt" x="205.7875" y="289.5">Red: the half-pitch line (key-cell boundaries; numbers = mm from the left key edge) = the PCB split edge, flush with every case layer; the outer edges sit 1.3 mm beyond the key area. Yellow: the battery, in a pocket in the PCB, under the top plate.</text>
+<text class="dt" x="205.7875" y="289.5">Red: the half-pitch line (key-cell boundaries; numbers = mm from the left key edge) = the case split faces; the PCB edge is 1.0 mm inside; the outer edges sit 1.3 mm beyond the key area. Yellow: the battery, in a pocket in the PCB, under the top plate.</text>
 <text class="dt" x="205.7875" y="294.5">Core bars on the inside edges, next to the join; batteries on the outside edges, the same size on both halves. From the join outwards on each bar: J102 link port, J101 USB-C, the ESP32-S3-MINI-1 module, status LEDs, power switch.</text>
 </svg>
