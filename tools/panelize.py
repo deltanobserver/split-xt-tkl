@@ -4,8 +4,8 @@ KiCad python:  python3.11 panelize.py LEFT.kicad_pcb RIGHT.kicad_pcb OUT.kicad_p
 
 Layout: the left half as is; the right half turned 180 deg underneath it, so the two straight bottom edges face
 each other across a GAP mm routed slot (the USB-C receptacles that overhang the top edges stay on the panel's
-outside).  TABS breakaway tabs bridge the slot, each with a row of 0.5 mm mouse-bite holes along both board
-edges, set inside the board edge so a snapped tab leaves the edge flush or slightly recessed.
+outside).  TABS breakaway tabs bridge the slot, each with a row of 0.5 mm mouse-bite holes along both boards,
+RECESS mm inside the board edge between two relief slots, so a snapped tab's stub stays below the edge.
 The halves are not panelled in their joined (split-edge to split-edge) arrangement: a milled gap cannot follow the
 interlocking steps without moving the split edges, which have to stay exactly on the half-pitch line.
 
@@ -61,6 +61,27 @@ def npth(b, x, y, d=HOLE_D):
     fp.Add(p)
     b.Add(fp)
     fp.SetPosition(V(x, y))
+
+
+# Recessed tabs (22 Dec 2026, the user's idea of not having to sand the stubs): a SLOT_W relief slot on each side of a
+# tab reaches SLOT_D into the board and the mouse bites sit RECESS inside the edge, so a snapped stub ends below the
+# edge.  Slot ends are half circles of r 0.6, for a 1.0 mm cutter.  The pour stops POUR_BACK inside the edge.
+RECESS, SLOT_W, SLOT_D, POUR_BACK = 0.6, 1.2, 0.9, 1.6
+
+
+def recessed_tab(b, at, c1, c2, name):
+    """at(u, v) -> (x, y): u along the edge, v inward from it.  Draws both relief slots, the bites and the pour keep-out;
+    the caller leaves the edge open over c1 - SLOT_W .. c2 + SLOT_W and draws the tab's sides from v = 0 outwards."""
+    q = SLOT_W / 2
+    for a, z in ((c1 - SLOT_W, c1), (c2, c2 + SLOT_W)):
+        seg(b, at(a, 0), at(a, SLOT_D - q)); seg(b, at(z, SLOT_D - q), at(z, 0))
+        g = pcbnew.PCB_SHAPE(b); g.SetShape(pcbnew.SHAPE_T_ARC); g.SetLayer(pcbnew.Edge_Cuts); g.SetWidth(FromMM(0.1))
+        g.SetArcGeometry(V(*at(a, SLOT_D - q)), V(*at((a + z) / 2, SLOT_D)), V(*at(z, SLOT_D - q))); b.Add(g)
+    n = int((TAB_W - 1.0) / HOLE_PITCH) + 1
+    for k in range(n):
+        npth(b, *at((c1 + c2) / 2 + (k - (n - 1) / 2) * HOLE_PITCH, RECESS))
+    (xa, ya), (xz, yz) = at(c1 - SLOT_W - 0.6, 0), at(c2 + SLOT_W + 0.6, POUR_BACK)
+    keepout(b, min(xa, xz), min(ya, yz), max(xa, xz), max(ya, yz), name)
 
 
 def keepout(b, x1, y1, x2, y2, name):
@@ -200,6 +221,87 @@ def rails(b, xs_top, xs_bot):
     print('rails: %g mm wide, %g mm slot, tabs top %s bottom %s' % (W, G, xs_top, xs_bot))
 
 
+def side_rails(b, spec):
+    """Assembly rails on the panel's two SIDE edges (22 Dec 2026), so the panel stays inside JLC's 250 x 250 mm.
+    SPEC = {'W': [y, ...], 'E': [y, ...]}: tab centres in panel mm.  Each rail is a straight RAIL_W strip RAIL_GAP
+    outside the widest half on that side, filled in towards the narrower half (env FILL_E / FILL_W = "X,Y1,Y2;...":
+    filler from the rail in to x X over y Y1..Y2), less everything within RAIL_GAP of a board, so the slot follows the
+    outlines.  Rails run RAIL_OVER mm past the halves' ends: the USB-C receptacles and SW101 overhang there (0.9 mm).
+    Tabs, tooling holes and fiducials as in rails()."""
+    W, G = float(os.environ.get('RAIL_W', '6')), float(os.environ.get('RAIL_GAP', '3'))
+    OVER = float(os.environ.get('RAIL_OVER', '1.5'))
+    halves = pcbnew.SHAPE_POLY_SET()
+    assert b.GetBoardPolygonOutlines(halves, False), 'open outline'
+    bb = halves.BBox()
+    X0, X1, Y0, Y1 = ToMM(bb.GetLeft()), ToMM(bb.GetRight()), ToMM(bb.GetTop()) - OVER, ToMM(bb.GetBottom()) + OVER
+    grown = pcbnew.SHAPE_POLY_SET(halves)
+    grown.Inflate(FromMM(G), pcbnew.CORNER_STRATEGY_ROUND_ALL_CORNERS, FromMM(0.01))
+
+    def rect(x1, y1, x2, y2):
+        q = pcbnew.SHAPE_POLY_SET(); q.NewOutline()
+        for x, y in ((x1, y1), (x2, y1), (x2, y2), (x1, y2)):
+            q.Append(FromMM(x), FromMM(y))
+        return q
+
+    def vruns():
+        out = []
+        for d in b.GetDrawings():
+            if d.GetLayer() == pcbnew.Edge_Cuts and d.GetShape() == pcbnew.SHAPE_T_SEGMENT:
+                a, c = d.GetStart(), d.GetEnd()
+                if abs(a.x - c.x) < 10:
+                    out.append((ToMM(a.x), ToMM(min(a.y, c.y)), ToMM(max(a.y, c.y)), d))
+        return out
+
+    def cut(x, ya, yb, d, c1, c2):
+        b.Remove(d)
+        for u, v in ((ya, c1), (c2, yb)):
+            if v - u > 1e-4:
+                seg(b, (x, u), (x, v))
+
+    for side, s in (('W', -1), ('E', 1)):
+        xo = (X0 - G - W) if s < 0 else (X1 + G + W)                  # outer (conveyor) edge
+        xi = xo - s * W
+        body = rect(min(xo, xi), Y0, max(xo, xi), Y1)
+        for f in filter(None, os.environ.get('FILL_' + side, '').split(';')):
+            fx, f1, f2 = [float(v) for v in f.split(',')]
+            body.BooleanAdd(rect(min(xo, fx), f1, max(xo, fx), f2))
+        body.BooleanSubtract(grown)
+        assert body.OutlineCount() == 1 and body.HoleCount(0) == 0, ('rail in pieces', side, body.OutlineCount())
+        ring = body.Outline(0)
+        pts = [ring.CPoint(i) for i in range(ring.PointCount())]
+        # thin the rounded slot corners (points < 0.15 mm apart), but never the ends of a straight run
+        far = lambda p, q: math.hypot(p.x - q.x, p.y - q.y)
+        m = len(pts)
+        ends = [max(far(pts[i], pts[i - 1]), far(pts[i], pts[(i + 1) % m])) > FromMM(1) for i in range(m)]
+        k0 = ends.index(True)
+        kept = []
+        for i in list(range(k0, m)) + list(range(k0)):
+            while kept and ends[i] and not kept[-1][1] and far(pts[i], kept[-1][0]) < FromMM(0.15):
+                kept.pop()
+            if not kept or ends[i] or far(pts[i], kept[-1][0]) >= FromMM(0.15):
+                kept.append((pts[i], ends[i]))
+        pts = [q for q, _ in kept]
+        for a, c in zip(pts, pts[1:] + pts[:1]):
+            if a != c:
+                seg(b, (ToMM(a.x), ToMM(a.y)), (ToMM(c.x), ToMM(c.y)))
+        for y in spec[side]:
+            c1, c2 = y - TAB_W / 2, y + TAB_W / 2
+            hit = sorted((abs(r[0] - xo), r) for r in vruns() if r[1] <= c1 - TAB_NOTCH_MIN and r[2] >= c2 + TAB_NOTCH_MIN)
+            # from outside in: the conveyor edge, the rail's inner edge, the board edge
+            assert len(hit) >= 3 and hit[0][0] < 1e-3, ('side tab not on straight edges', side, y, [(h[0],) + h[1][1:3] for h in hit])
+            (xr, r1, r2, dr), (xb, b1, b2, db) = hit[1][1], hit[2][1]
+            assert abs(abs(xr - xb) - G) < 0.02, ('side tab spans %.2f mm, not the %.1f mm slot' % (abs(xr - xb), G), side, y)
+            cut(xr, r1, r2, dr, c1, c2); cut(xb, b1, b2, db, c1 - SLOT_W, c2 + SLOT_W)
+            seg(b, (xb, c1), (xr, c1)); seg(b, (xb, c2), (xr, c2))
+            # bites on the board side only, so the tab breaks there and stays on the rail
+            recessed_tab(b, lambda u, v, xb=xb, s=s: (xb - s * v, u), c1, c2, 'side tab %s %.1f' % (side, y))
+        for y in (Y0 + 5, Y1 - 5):
+            npth(b, (xi + xo) / 2, y, 1.152)
+        for y in ((Y0 + 12, Y1 - 12) if s < 0 else (Y0 + 12,)):
+            fiducial(b, xo - s * 3.85, y, 'FID_P%d' % len([f for f in b.GetFootprints() if f.GetReference().startswith('FID_P')]))
+    print('side rails: %g mm wide, %g mm slot, tabs W %s E %s' % (W, G, spec['W'], spec['E']))
+
+
 def main(left, right, out):
     b = pcbnew.LoadBoard(left)
     r = pcbnew.LoadBoard(right)
@@ -289,20 +391,16 @@ def main(left, right, out):
     for (ya, xa, xb) in ((yl, lx1, lx2), (ry, rxa, rxb)):
         cur = xa
         for c1, c2 in cuts:
-            seg(b, (cur, ya), (c1, ya)); cur = c2
+            seg(b, (cur, ya), (c1 - SLOT_W, ya)); cur = c2 + SLOT_W
         seg(b, (cur, ya), (xb, ya))
     for c1, c2 in cuts:
         seg(b, (c1, yl), (c1, ry)); seg(b, (c2, yl), (c2, ry))
-        n = int((TAB_W - 1.0) / HOLE_PITCH) + 1
-        w = (n - 1) * HOLE_PITCH
-        for k in range(n):
-            x = (c1 + c2) / 2 - w / 2 + k * HOLE_PITCH
-            npth(b, x, yl - HOLE_IN)
-            npth(b, x, ry + HOLE_IN)
-        keepout(b, c1 - 1, yl, c2 + 1, yl - 1.2, 'tab L %.1f' % ((c1 + c2) / 2))
-        keepout(b, c1 - 1, ry, c2 + 1, ry + 1.2, 'tab R %.1f' % ((c1 + c2) / 2))
+        recessed_tab(b, lambda u, v: (u, yl - v), c1, c2, 'tab L %.1f' % ((c1 + c2) / 2))
+        recessed_tab(b, lambda u, v: (u, ry + v), c1, c2, 'tab R %.1f' % ((c1 + c2) / 2))
     if os.environ.get('RAIL_TOP'):           # env RAIL_TOP / RAIL_BOT: rail tab centres on the two outer edges
         rails(b, [float(v) for v in os.environ['RAIL_TOP'].split(',')], [float(v) for v in os.environ['RAIL_BOT'].split(',')])
+    if os.environ.get('SIDE_W'):             # env SIDE_W / SIDE_E: side-rail tab centres (panel y, mm) on the two side edges
+        side_rails(b, {k: [float(v) for v in os.environ['SIDE_' + k].split(',')] for k in 'WE'})
     b.BuildConnectivity(); pcbnew.ZONE_FILLER(b).Fill(b.Zones())     # pull the GND pour back behind the tab keep-outs (the halves' fills ignore them)
     b.Save(out)
     bb = b.GetBoardEdgesBoundingBox()
